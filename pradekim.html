@@ -343,11 +343,11 @@ footer button{font-size:14px;color:var(--ink-3)}
             <h2 class="q" id="q1" tabindex="-1">Ko Jums reikia?</h2>
             <p class="hint" id="h1">Galite pažymėti kelis.</p>
             <div class="opts" id="opts" role="group" aria-labelledby="q1" aria-describedby="h1">
-              <button type="button" class="opt" aria-pressed="false" data-v="Nauja svetainė"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Nauja svetainė</span></button>
-              <button type="button" class="opt" aria-pressed="false" data-v="Atnaujinti dabartinę"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Atnaujinti dabartinę</span></button>
-              <button type="button" class="opt" aria-pressed="false" data-v="El. parduotuvė"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>El. parduotuvė</span></button>
-              <button type="button" class="opt" aria-pressed="false" data-v="Reklama"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Reklama<small>Facebook ir Instagram</small></span></button>
-              <button type="button" class="opt wide" aria-pressed="false" data-v="Dar nežinau" data-solo><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Dar nežinau – patarkite</span></button>
+              <button type="button" class="opt" aria-pressed="false" data-v="Nauja svetainė"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Nauja svetainė<small>Dar neturite arba iš naujo</small></span></button>
+              <button type="button" class="opt" aria-pressed="false" data-v="Atnaujinti dabartinę"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Atnaujinti dabartinę<small>Yra, bet pasenusi</small></span></button>
+              <button type="button" class="opt" aria-pressed="false" data-v="El. parduotuvė"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>El. parduotuvė<small>Prekės ir apmokėjimas</small></span></button>
+              <button type="button" class="opt" aria-pressed="false" data-v="Reklama"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Reklama<small>Google, Facebook ir Instagram</small></span></button>
+              <button type="button" class="opt wide" aria-pressed="false" data-v="Dar nežinau" data-solo><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Dar nežinau – patarkite<small>Pasitarsime telefonu</small></span></button>
             </div>
             <p class="err opts-err" id="optsE" role="alert"></p>
             <button type="button" class="b b-acc next" id="toStep2">Toliau<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -356,9 +356,10 @@ footer button{font-size:14px;color:var(--ink-3)}
           <!-- 2 žingsnis -->
           <div class="step" data-step="2" inert>
             <h2 class="q" id="q2" tabindex="-1">Kur Jums paskambinti?</h2>
-            <p class="hint">Paskambinsime per 24 val. ir trumpai aptarsime.</p>
+            <p class="hint">Paskambinsime per 24 val. Pokalbis trunka apie 15&nbsp;min. – po jo žinosite kainą ir terminą.</p>
             <div class="fld"><label for="fName">Vardas</label><input id="fName" name="vardas" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" placeholder="Jūsų vardas" aria-describedby="fNameE"><p class="err" id="fNameE"></p></div>
             <div class="fld"><label for="fTel">Telefonas</label><input id="fTel" name="telefonas" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+370 6XX XXXXX" aria-describedby="fTelE"><p class="err" id="fTelE"></p></div>
+            <div class="fld"><label for="fBizType">Kuo užsiimate? <span>nebūtina</span></label><input id="fBizType" name="veikla" type="text" autocapitalize="sentences" enterkeyhint="next" placeholder="pvz. statybos, Kaunas"></div>
             <div class="opt-fields">
               <div class="fld"><label for="fBiz">Įmonės pavadinimas <span>nebūtina</span></label><input id="fBiz" name="imone" type="text" autocomplete="organization" enterkeyhint="next" placeholder="UAB „…“"></div>
               <div class="fld"><label for="fUrl">Dabartinė svetainė <span>nebūtina</span></label><input id="fUrl" name="svetaine" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="pvz. jusuimone.lt"></div>
@@ -541,7 +542,7 @@ footer button{font-size:14px;color:var(--ink-3)}
   $('lf').addEventListener('submit', function(e){
     e.preventDefault();
     if(steps.dataset.page !== '2' || sending) return;
-    var v = { n: $('fName').value.trim(), p: $('fTel').value.trim(), b: $('fBiz').value.trim(), u: $('fUrl').value.trim(), m: $('fMsg').disabled ? '' : $('fMsg').value.trim() }, bad = [];
+    var v = { n: $('fName').value.trim(), p: $('fTel').value.trim(), b: $('fBiz').value.trim(), u: $('fUrl').value.trim(), t: $('fBizType').value.trim(), m: $('fMsg').disabled ? '' : $('fMsg').value.trim() }, bad = [];
     err('fName', v.n ? '' : 'Įrašykite vardą.'); if(!v.n) bad.push('fName');
     var pOk = v.p.replace(/\D/g, '').length >= 8;
     err('fTel', pOk ? '' : 'Įrašykite telefono numerį, pvz. +370 612 34567.'); if(!pOk) bad.push('fTel');
@@ -550,12 +551,12 @@ footer button{font-size:14px;color:var(--ink-3)}
     if($('fHp').value){ done(name); return; } // botų spąstai
     var svc = chosen().join(', ');
     var msg = 'Sveiki, norėčiau nemokamos pirmos versijos.\nReikia: ' + svc + '\nVardas: ' + v.n + '\nTelefonas: ' + v.p
-      + (v.b ? '\nĮmonė: ' + v.b : '') + (v.u ? '\nSvetainė: ' + v.u : '') + (v.m ? '\nŽinutė: ' + v.m : '');
+      + (v.t ? '\nVeikla: ' + v.t : '') + (v.b ? '\nĮmonė: ' + v.b : '') + (v.u ? '\nSvetainė: ' + v.u : '') + (v.m ? '\nŽinutė: ' + v.m : '');
     $('failWa').href = 'https://wa.me/37060925279?text=' + encodeURIComponent(msg);
     $('failMail').href = 'mailto:info@karylo.lt?subject=' + encodeURIComponent('Užklausa – nemokama pirma versija') + '&body=' + encodeURIComponent(msg);
     $('fail').hidden = true; sending = true; $('send').disabled = true; $('send').classList.add('is-loading'); $('sendLbl').textContent = 'Siunčiama…';
     var body = { _subject: 'Karylo REKLAMA leadas – /pradekim', _template: 'table', _captcha: 'false',
-      Paslaugos: svc, Vardas: v.n, Telefonas: v.p, 'Įmonė': v.b || '–', 'Svetainė': v.u || '–', 'Žinutė': v.m || '–',
+      Paslaugos: svc, Vardas: v.n, Telefonas: v.p, Veikla: v.t || '–', 'Įmonė': v.b || '–', 'Svetainė': v.u || '–', 'Žinutė': v.m || '–',
       Puslapis: location.pathname, utm_source: utm.utm_source || '–', utm_medium: utm.utm_medium || '–', utm_campaign: utm.utm_campaign || '–',
       utm_content: utm.utm_content || '–', utm_term: utm.utm_term || '–', fbclid: utm.fbclid || '–' };
     /* Conversions API: tas pats event_id naršyklei ir serveriui (Meta dedup). Serveris siunčia tik su slapukų sutikimu. */
