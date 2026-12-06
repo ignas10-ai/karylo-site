@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nemokamas svetainės pavyzdys – Karylo</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<!-- ponytail: landingas iš AI skambučio SMS (?t=telefonas). Siunčia į /api/lead kaip ir /pradekim. -->
+<style>
+:root{--ink:#0e1116;--ink-2:#394150;--ink-3:#6b717d;--acc:#2B4BFF;--acc-h:#1c38e3;--soft:#f3f4f7;--line:rgba(14,17,22,.14);--err:#c4161c;--ok:#22b573;--fh:'Bricolage Grotesque',system-ui,sans-serif;--fb:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f4f7ff 0%,#fff 60%);color:var(--ink);font:16px/1.55 var(--fb);min-height:100vh}
+.w{max-width:520px;margin:0 auto;padding:28px 16px 48px}
+.logo{font:600 20px var(--fh);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+h1{font:600 clamp(28px,7vw,38px)/1.1 var(--fh);letter-spacing:-.02em;margin:28px 0 10px}
+.lead{color:var(--ink-2);margin:0 0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(43,75,255,.07)}
+label{display:block;font-weight:500;font-size:14px;margin:0 0 6px}
+label small{color:var(--ink-3);font-weight:400}
+input,textarea{width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(43,75,255,.15)}
+textarea{min-height:84px;resize:vertical}
+.f{margin:0 0 16px}
+button{width:100%;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 17px var(--fb);padding:15px;cursor:pointer;transition:background .15s,transform .08s}
+button:hover{background:var(--acc-h)}button:active{transform:scale(.99)}button[disabled]{opacity:.6;cursor:wait}
+.msg{margin:12px 0 0;font-size:14px;color:var(--err);min-height:1em}
+ul{padding:0;margin:20px 0 0;list-style:none;color:var(--ink-2);font-size:15px}
+li{padding-left:26px;position:relative;margin:6px 0}
+li:before{content:"";position:absolute;left:4px;top:.5em;width:10px;height:6px;border:solid var(--ok);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.done{display:none;text-align:center;padding:12px 0}
+.done h2{font:600 26px var(--fh);margin:6px 0}
+.foot{color:var(--ink-3);font-size:13px;margin-top:28px}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="logo" href="/">Karylo</a>
+  <h1>Nemokamas jūsų svetainės pavyzdys</h1>
+  <p class="lead">Įrašykite el. paštą, ir per porą darbo dienų Ignas atsiųs, kaip galėtų atrodyti jūsų nauja svetainė. Be įsipareigojimų.</p>
+
+  <div class="card">
+    <form id="f" novalidate>
+      <div class="f"><label for="em">El. paštas</label><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="vardas@imone.lt"></div>
+      <div class="f"><label for="ph">Telefono numeris</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+370 6xx xxxxx"></div>
+      <div class="f"><label for="co">Įmonė <small>(neprivaloma)</small></label><input id="co" autocomplete="organization" placeholder="Įmonės pavadinimas arba svetainė"></div>
+      <div class="f"><label for="nt">Ką norėtumėte matyti? <small>(neprivaloma)</small></label><textarea id="nt" placeholder="Pvz. kainoraštis, darbų galerija, užklausos forma"></textarea></div>
+      <button id="b" type="submit">Gauti pavyzdį</button>
+      <p class="msg" id="m" role="alert"></p>
+    </form>
+    <div class="done" id="d" role="status">
+      <h2>Ačiū!</h2>
+      <p>Pavyzdį atsiųsime į <b id="de"></b> per porą darbo dienų.</p>
+    </div>
+  </div>
+
+  <ul>
+    <li>Pavyzdys nemokamas, nieko nereikia mokėti</li>
+    <li>Jūsų el. paštą naudosime tik pavyzdžiui atsiųsti</li>
+  </ul>
+  <p class="foot">Karylo · <a href="mailto:info@karylo.lt">info@karylo.lt</a> · <a href="tel:+37060925279">+370 609 25279</a></p>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var tel = (q.get('t') || '').replace(/[^\d+]/g, '').slice(0, 16);
+  var f = document.getElementById('f'), b = document.getElementById('b'), m = document.getElementById('m');
+  var ph = document.getElementById('ph');
+  if (tel) ph.value = (tel.charAt(0) === '+' ? '' : '+') + tel; // ponytail: užpildom numeriu, kuriuo skambinom
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var em = document.getElementById('em').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { m.textContent = 'Patikrinkite el. pašto adresą.'; return; }
+    var phv = ph.value.trim();
+    if (phv.replace(/\D/g, '').length < 8) { m.textContent = 'Patikrinkite telefono numerį.'; return; }
+    m.textContent = ''; b.disabled = true; b.textContent = 'Siunčiama…';
+    var body = { _subject: 'AI skambutis → nori pavyzdžio', 'El. paštas': em,
+      'Įmonė': document.getElementById('co').value.trim() || '–',
+      'Pageidavimai': document.getElementById('nt').value.trim() || '–',
+      'Telefonas': phv, 'Skambinta į': tel || '–', 'Šaltinis': 'AI skambutis + SMS (/pavyzdys)' };
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ if (!r.ok) throw 0;
+        document.getElementById('de').textContent = em; f.style.display = 'none'; document.getElementById('d').style.display = 'block'; })
+      .catch(function(){ b.disabled = false; b.textContent = 'Gauti pavyzdį';
+        m.textContent = 'Nepavyko išsiųsti. Parašykite info@karylo.lt arba paskambinkite +370 609 25279.'; });
+  });
+})();
+</script>
+</body>
+</html>

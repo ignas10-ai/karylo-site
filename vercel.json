@@ -1,0 +1,204 @@
+{
+  "cleanUrls": true,
+  "functions": {
+    "api/analyze.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/analize",
+      "destination": "/analize.html"
+    },
+    {
+      "source": "/kainos",
+      "destination": "/kainos.html"
+    },
+    {
+      "source": "/darbai",
+      "destination": "/darbai.html"
+    },
+    {
+      "source": "/paslaugos",
+      "destination": "/paslaugos.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-autoservisams",
+      "destination": "/svetainiu-kurimas-autoservisams.html"
+    },
+    {
+      "source": "/svetaines-automobiliu-detailingui",
+      "destination": "/svetaines-automobiliu-detailingui.html"
+    },
+    {
+      "source": "/svetaines-sodyboms",
+      "destination": "/svetaines-sodyboms.html"
+    },
+    {
+      "source": "/svetaines-baldu-gamintojams",
+      "destination": "/svetaines-baldu-gamintojams.html"
+    },
+    {
+      "source": "/svetaines-statybos-imonems",
+      "destination": "/svetaines-statybos-imonems.html"
+    },
+    {
+      "source": "/svetaines-fotografams",
+      "destination": "/svetaines-fotografams.html"
+    },
+    {
+      "source": "/svetaines-geliu-salonams",
+      "destination": "/svetaines-geliu-salonams.html"
+    },
+    {
+      "source": "/svetaines-grozio-sveikatingumo-paslaugoms",
+      "destination": "/svetaines-grozio-sveikatingumo-paslaugoms.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-kaune",
+      "destination": "/svetainiu-kurimas-kaune.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-anglijoje",
+      "destination": "/svetainiu-kurimas-anglijoje.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-airijoje",
+      "destination": "/svetainiu-kurimas-airijoje.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-norvegijoje",
+      "destination": "/svetainiu-kurimas-norvegijoje.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-svedijoje",
+      "destination": "/svetainiu-kurimas-svedijoje.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-siauliuose",
+      "destination": "/svetainiu-kurimas-siauliuose.html"
+    },
+    {
+      "source": "/svetainiu-kurimas-klaipedoje",
+      "destination": "/svetainiu-kurimas-klaipedoje.html"
+    },
+    {
+      "source": "/svetaines-nt-agenturoms",
+      "destination": "/svetaines-nt-agenturoms.html"
+    },
+    {
+      "source": "/svetaines-masazo-salonams",
+      "destination": "/svetaines-masazo-salonams.html"
+    },
+    {
+      "source": "/svetaines-autoplovykloms",
+      "destination": "/svetaines-autoplovykloms.html"
+    },
+    {
+      "source": "/atvejo-studijos",
+      "destination": "/atvejo-studijos.html"
+    },
+    {
+      "source": "/el-parduotuves-kurimas",
+      "destination": "/el-parduotuves-kurimas.html"
+    },
+    {
+      "source": "/svetaines-pramogu-verslams",
+      "destination": "/svetaines-pramogu-verslams.html"
+    },
+    {
+      "source": "/blogas",
+      "destination": "/blogas.html"
+    },
+    {
+      "source": "/blogas/:slug",
+      "destination": "/blogas/:slug.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/en.html"
+    },
+    {
+      "source": "/svetaines",
+      "destination": "/svetaines.html"
+    },
+    {
+      "source": "/automatizacijos",
+      "destination": "/automatizacijos.html"
+    },
+    {
+      "source": "/skaiciuokle",
+      "destination": "/skaiciuokle.html"
+    },
+    {
+      "source": "/svetainiu-prieziura",
+      "destination": "/svetainiu-prieziura.html"
+    },
+    {
+      "source": "/svetaines-atnaujinimas",
+      "destination": "/svetaines-atnaujinimas.html"
+    },
+    {
+      "source": "/svetaines-perkelimas",
+      "destination": "/svetaines-perkelimas.html"
+    },
+    {
+      "source": "/apie",
+      "destination": "/apie.html"
+    },
+    {
+      "source": "/kontaktai",
+      "destination": "/kontaktai.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.karylo.lt"
+        }
+      ],
+      "destination": "https://karylo.lt/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?karylo\\.eu"
+        }
+      ],
+      "destination": "https://karylo.lt/en",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?karylo(web|studija)\\.lt"
+        }
+      ],
+      "destination": "https://karylo.lt/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}

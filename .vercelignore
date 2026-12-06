@@ -1,0 +1,35 @@
+.render
+node_modules
+*.mjs
+.git
+
+# Reklamų/video gamybos šaltiniai — niekas svetainėje į juos nesiremia (~145 MB).
+# Failai lieka repo, tiesiog nebekeliauja į deploy.
+photo-ads
+video-ads*
+*.mov
+assets_variklis
+organic-posts
+v2-shots
+v2-shots$n.png
+*.mp4
+ad-reel.html
+ad-v-a.html
+ad-v-b.html
+ad-v-c.html
+ad-variklis.html
+mockup-shot.html
+hook-filmavimo-briefas.txt
+reklama-balsas-skriptas.txt
+
+# Seni puslapių paveikslėliai — naują dizainą aptarnauja darbai/*.jpg.
+shot-*.png
+thumb-*.jpg
+thumbnail-*.png
+pexels-*.jpg
+
+# Leadų kontaktiniai failai — tikrų žmonių duomenys, NE viešinti (2026-09-20).
+leads
+linkedin
+archives
+_build

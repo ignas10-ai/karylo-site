@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* ═══ META PIXEL ID ══════════════════════════════════════════════
+   Įrašyti Meta Pixel ID iš Events Manager (pvz. '1234567890123456').
+   Tuščias = pixelio nėra, slapukų juosta nerodoma, įvykiai nesiunčiami. */
+window.KARYLO_PIXEL_ID = '1061227799775762';
+</script>
+<title>Pradėkim · Nemokama pirma svetainės versija per 48 val. | Karylo</title>
+<meta name="description" content="Palikite užklausą – paskambinsime, per 15 min. aptarsime, ko reikia, ir per 48 val. parodysime pirmą Jūsų svetainės versiją. Nepatiks – nieko nemokate.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Pamatykite savo naują svetainę prieš mokėdami · Karylo">
+<meta property="og:description" content="Nemokama pirma versija per 48 val. Patiks – kaina nuo 500 €, nepatiks – nieko nemokate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karylo.lt/pradekim">
+<meta property="og:image" content="https://karylo.lt/karylo_og_1200x630.png">
+<meta property="og:locale" content="lt_LT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e1116; --ink-rgb:14,17,22; --ink-2:#394150; --ink-3:#6b717d;
+  --acc:#2B4BFF; --acc-h:#1c38e3; --acc-2:#7d95ff; --acc-soft:#eef1ff; --mark:#2B4BFF;
+  --bg:#fff; --soft:#f3f4f7; --line:rgba(var(--ink-rgb),.12); --line-2:rgba(var(--ink-rgb),.2);
+  --err:#c4161c; --ok:#22b573;
+  --fh:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fb:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --flute-bg:linear-gradient(180deg,#f4f7ff 0%,#e7eeff 55%,#dce7ff 100%);
+  --wrap:1180px; --gut:16px; --r:12px; --r-big:20px;
+  /* transitions.dev motion tokens */
+  --duration-micro:80ms; --duration-quick:150ms; --duration-fast:250ms; --duration-slow:400ms; --duration-very-slow:500ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --page-slide-dur:250ms; --page-fade-dur:250ms; --page-slide-distance:8px; --page-blur:3px;
+  --check-box:150ms; --check-draw:350ms; --check-uncheck:150ms;
+  --acc-expand:250ms; --acc-collapse:250ms;
+  --shake-distance:6px; --shake-overshoot:4px; --shake-dur-a:80ms; --shake-dur-b:60ms;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--fb);font-optical-sizing:auto;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;font-synthesis:none}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit;font-size:inherit}
+input,textarea{font-family:inherit}
+img,svg{max-width:100%;display:block}
+img{height:auto}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--fh);font-weight:400;letter-spacing:-0.02em}
+.wrap{max-width:calc(var(--wrap) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:300;background:var(--ink);color:#fff;padding:14px 22px;font-size:14px}
+.skip-link:focus{left:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── mygtukai ── */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;font:500 16px/1 var(--fb);white-space:nowrap;border:1px solid transparent;transition:background-color var(--duration-fast) ease,border-color var(--duration-fast) ease,color var(--duration-fast) ease,transform var(--duration-quick) var(--ease)}
+.b:active{transform:scale(.98)}
+.b svg{width:18px;height:18px;flex:none}
+.b-acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.b-acc:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.b-acc:disabled{opacity:.6;cursor:default;transform:none}
+.b-line{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.b-line:hover{border-color:var(--ink)}
+.b-sm{height:42px;padding:0 18px;font-size:15px}
+
+/* ── viršus ── */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color var(--duration-fast) ease}
+body.scrolled .top{border-color:var(--line)}
+.top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px}
+.brand .mark{width:30px;height:30px;color:var(--mark)}
+.brand .wm{font-family:var(--fh);font-weight:600;font-size:26px;letter-spacing:-0.03em;line-height:1}
+.call{height:42px;padding:0 16px 0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;background:var(--ink);color:#fff;transition:background-color var(--duration-fast) ease,transform var(--duration-quick) var(--ease)}
+.call:hover{background:#262b35}
+.call:active{transform:scale(.97)}
+.call svg{width:16px;height:16px}
+.call .num{display:none}
+
+/* ── hero + forma ── */
+.hero{background:var(--flute-bg);padding:14px 0 36px;position:relative;overflow:hidden;overflow:clip}
+.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(43,75,255,.16),rgba(43,75,255,0) 70%);pointer-events:none}
+.hero-grid{display:grid;gap:16px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--acc);background:#fff;border-radius:999px;padding:5px 12px 5px 8px;box-shadow:0 0 0 1px rgba(43,75,255,.16)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(34,181,115,.18)}
+.hero h1{font-size:clamp(29px,7.5vw,58px);line-height:1.08;letter-spacing:-0.03em;margin:10px 0 8px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:15.5px;color:var(--ink-2);max-width:520px}
+.lead-long{display:none}
+.trust{display:none}
+
+.card{background:#fff;border-radius:var(--r-big);box-shadow:0 1px 2px rgba(var(--ink-rgb),.06),0 24px 60px -24px rgba(20,34,120,.35);padding:18px 16px 18px}
+.prog-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.prog-row b{font-weight:500;color:var(--ink)}
+.prog{display:flex;gap:5px;margin-bottom:16px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-slow) var(--ease)}
+.prog i.on::after{transform:none}
+
+/* žingsnių keitimas — transitions.dev #08 page side-by-side */
+.steps{position:relative}
+.step{position:absolute;inset:0 0 auto 0;opacity:0;pointer-events:none;transform:translateX(var(--from-x,0px));filter:blur(var(--page-blur));transition:opacity var(--page-fade-dur) var(--ease),transform var(--page-slide-dur) var(--ease),filter var(--page-slide-dur) var(--ease)}
+.step[data-step="1"]{--from-x:calc(var(--page-slide-distance) * -1)}
+.step[data-step="2"],.step[data-step="3"]{--from-x:var(--page-slide-distance)}
+.steps[data-page="1"] .step[data-step="1"],.steps[data-page="2"] .step[data-step="2"],.steps[data-page="3"] .step[data-step="3"]{position:relative;opacity:1;pointer-events:auto;transform:none;filter:none}
+.q{font-family:var(--fh);font-size:21px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;outline:none}
+.hint{font-size:13.5px;color:var(--ink-3);margin:3px 0 12px}
+
+/* pasirinkimo kortelės + varnelė — transitions.dev #25 checkbox check */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative;display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;padding:12px 12px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line-2);background:#fff;font-size:15px;font-weight:500;line-height:1.25;transition:box-shadow var(--check-box) var(--ease),background-color var(--check-box) var(--ease),transform var(--duration-quick) var(--ease)}
+.opt:hover{box-shadow:inset 0 0 0 1px var(--ink-3);background:#fafbff}
+.opt:active{transform:scale(.98)}
+.opt small{display:block;font-size:12.5px;font-weight:400;color:var(--ink-3);margin-top:2px}
+.opt .bx{flex:none;width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center;transition:background var(--check-box) var(--ease),box-shadow var(--check-box) var(--ease)}
+.opt .bx svg{width:12px;height:12px;color:#fff;overflow:visible}
+.opt .bx path{stroke-dasharray:15;stroke-dashoffset:15;transition:stroke-dashoffset var(--check-uncheck) var(--ease)}
+.opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--acc);background:var(--acc-soft)}
+.opt[aria-pressed="true"] .bx{background:var(--acc);box-shadow:none}
+.opt[aria-pressed="true"] .bx path{stroke-dashoffset:0;transition:stroke-dashoffset var(--check-draw) var(--ease)}
+.opt.wide{grid-column:1 / -1}
+.opts.is-shaking,.fld.is-shaking{animation:shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear}
+/* klaidos drebulys — transitions.dev #12 */
+@keyframes shake{0%{transform:translateX(0);animation-timing-function:var(--ease)}28.57%{transform:translateX(var(--shake-distance));animation-timing-function:var(--ease)}57.14%{transform:translateX(calc(var(--shake-distance) * -1));animation-timing-function:var(--ease)}78.57%{transform:translateX(var(--shake-overshoot))}100%{transform:translateX(0)}}
+.err{font-size:13.5px;color:var(--err);min-height:0}
+.err:empty{display:none}
+.opts-err{margin-top:8px}
+.next{width:100%;margin-top:14px}
+
+.fld{margin-bottom:10px}
+.fld label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:500;color:var(--ink-2);margin-bottom:5px}
+.fld label span{font-weight:400;color:var(--ink-3)}
+.fld input,.fld textarea{width:100%;height:50px;border:0;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line-2);padding:0 14px;font-size:16px;color:var(--ink);background:#fff;outline:none;transition:box-shadow var(--duration-quick) ease-out}
+.fld textarea{height:96px;padding:12px 14px;resize:vertical;line-height:1.45}
+.fld input::placeholder,.fld textarea::placeholder{color:#9aa0aa}
+.fld input:hover,.fld textarea:hover{box-shadow:inset 0 0 0 1px var(--ink-3)}
+.fld input:focus,.fld textarea:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+.fld input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--err)}
+.fld .err{margin-top:5px}
+.opt-fields{display:grid;grid-template-columns:1fr;gap:0 10px}
+.add-msg{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--acc);padding:6px 2px;margin:-2px 0 4px;border-radius:6px}
+.add-msg:hover{color:var(--acc-h)}
+.add-msg svg{width:15px;height:15px;transition:transform var(--duration-fast) var(--ease)}
+.add-msg[aria-expanded="true"] svg{transform:rotate(45deg)}
+/* žinutės laukas — transitions.dev #21 accordion */
+.msg-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--acc-collapse) var(--ease)}
+.msg-panel>div{overflow:hidden;opacity:0;filter:blur(2px);transition:opacity var(--acc-collapse) var(--ease),filter var(--acc-collapse) var(--ease)}
+.msg-panel.open{grid-template-rows:1fr}
+.msg-panel.open>div{opacity:1;filter:none}
+.msg-panel .fld{padding:2px 2px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.acts{display:flex;align-items:center;gap:8px;margin-top:10px}
+.back{height:52px;padding:0 16px;border-radius:999px;font-weight:500;font-size:15px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;transition:background-color var(--duration-fast) ease,color var(--duration-fast) ease}
+.back:hover{background:var(--soft);color:var(--ink)}
+.back svg{width:16px;height:16px}
+.acts .b-acc{flex:1}
+.b-acc.is-loading .spin{display:inline-block}
+.spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fine{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.45}
+.fine a{text-decoration:underline;text-underline-offset:2px}
+.fine a:hover{color:var(--ink)}
+.fail{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.fail p{margin-bottom:10px;color:var(--err)}
+.fail .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* sėkmė — transitions.dev #10 success check */
+.done{text-align:center;padding:10px 4px 6px}
+.okc{width:60px;height:60px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin:0 auto 14px;opacity:0}
+.okc svg{width:28px;height:28px;overflow:visible}
+.okc path{stroke-dasharray:24;stroke-dashoffset:24}
+.okc[data-state="in"]{animation:okFade var(--duration-very-slow) var(--ease) forwards,okRot var(--duration-very-slow) var(--ease) forwards,okBlur var(--duration-very-slow) var(--ease) forwards,okBob var(--duration-very-slow) cubic-bezier(.34,1.35,.64,1) forwards}
+.okc[data-state="in"] path{animation:okDraw var(--duration-very-slow) var(--ease) var(--duration-micro) forwards}
+@keyframes okFade{to{opacity:1}}
+@keyframes okRot{from{transform:rotate(80deg)}to{transform:none}}
+@keyframes okBlur{from{filter:blur(10px)}to{filter:none}}
+@keyframes okBob{from{translate:0 30px}to{translate:0 0}}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+.done .q{font-size:24px}
+.done p{color:var(--ink-2);font-size:15px;margin:8px auto 16px;max-width:380px}
+.done .row{display:flex;flex-direction:column;gap:8px}
+
+/* ── sekcijos ── */
+section.sec{padding:56px 0}
+.kick{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.h2{font-size:clamp(28px,6.4vw,44px);line-height:1.12;margin-bottom:24px}
+.flow{display:grid;gap:12px;counter-reset:s}
+.fs{position:relative;padding:20px 18px 20px 66px;border-radius:var(--r-big);background:var(--soft)}
+.fs::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--acc);font:600 16px/34px var(--fh);text-align:center;box-shadow:0 0 0 1px rgba(43,75,255,.18)}
+.fs h3{font-size:20px;letter-spacing:-0.02em;line-height:1.25;margin-bottom:4px;font-weight:500}
+.fs p{font-size:15px;color:var(--ink-2)}
+.fs.hl{background:var(--acc);color:#fff}
+.fs.hl p{color:rgba(255,255,255,.84)}
+.fs.hl::before{color:var(--acc)}
+.fs .px{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.24);font-size:15px;font-weight:500}
+
+.rv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.rv-head .h2{margin-bottom:0}
+.rv-nav{display:none;gap:8px;flex:none}
+.rv-nav button{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:background-color var(--duration-fast) ease,color var(--duration-fast) ease,opacity var(--duration-fast) ease}
+.rv-nav button:hover{background:var(--ink);color:#fff}
+.rv-nav button:disabled{opacity:.35;cursor:default;background:var(--soft);color:var(--ink)}
+.rv-nav svg{width:18px;height:18px}
+.rv-track{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);padding:2px var(--gut) 8px;margin:0 calc(var(--gut) * -1);scrollbar-width:none;overscroll-behavior-x:contain}
+.rv-track::-webkit-scrollbar{display:none}
+.rv{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column}
+.rv .shot{display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1px var(--line),0 18px 40px -26px rgba(var(--ink-rgb),.45);transition:transform var(--duration-slow) var(--ease),box-shadow var(--duration-slow) var(--ease)}
+.rv .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform var(--duration-slow) var(--ease)}
+.rv .shot:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line-2),0 26px 50px -26px rgba(var(--ink-rgb),.5)}
+.rv .shot:hover img{transform:scale(1.02)}
+.rv blockquote{font-family:var(--fh);font-size:20px;line-height:1.35;letter-spacing:-0.015em;color:var(--ink);margin:18px 0 12px}
+.rv h3{font-size:20px;font-weight:500;letter-spacing:-0.02em;margin:18px 0 4px}
+.rv .who b{display:block;font-weight:600;font-size:15.5px}
+.rv .who span{display:block;font-size:14px;color:var(--ink-3)}
+.rv .who a{font-size:14px;color:var(--acc);display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.rv .who a:hover{text-decoration:underline;text-underline-offset:3px}
+.rv-dots{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.rv-dots button{width:8px;height:8px;border-radius:999px;background:var(--line-2);padding:0;transition:width var(--duration-fast) var(--ease),background-color var(--duration-fast) ease}
+.rv-dots button[aria-current="true"]{width:22px;background:var(--acc)}
+.rv-all{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:500;color:var(--acc)}
+.rv-all svg{width:16px;height:16px;transition:transform var(--duration-fast) var(--ease)}
+.rv-all:hover svg{transform:translateX(3px)}
+
+.faq{max-width:780px}
+.fq{border-bottom:1px solid var(--line)}
+.fq:first-child{border-top:1px solid var(--line)}
+.fq button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:18px 2px;font:500 17px/1.35 var(--fb);color:var(--ink)}
+.fq button:hover{color:var(--acc)}
+.fq .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform var(--duration-fast) var(--ease),background-color var(--duration-fast) ease,color var(--duration-fast) ease}
+.fq .ic svg{width:14px;height:14px}
+.fq.open .ic{transform:rotate(45deg);background:var(--acc);color:#fff}
+.fq .pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--acc-collapse) var(--ease)}
+.fq .pn>div{overflow:hidden;opacity:0;filter:blur(2px);transition:opacity var(--acc-collapse) var(--ease),filter var(--acc-collapse) var(--ease)}
+.fq.open .pn{grid-template-rows:1fr}
+.fq.open .pn>div{opacity:1;filter:none}
+.fq .pn p{padding:0 2px 18px;color:var(--ink-2);font-size:15.5px;max-width:680px}
+
+.final{background:var(--ink);color:#fff;border-radius:var(--r-big);padding:28px 20px;display:flex;flex-direction:column;gap:16px}
+.final h2{font-size:clamp(26px,6vw,40px);line-height:1.15}
+.final p{color:rgba(255,255,255,.72)}
+.final .row{display:flex;gap:8px;flex-wrap:wrap}
+.final .b-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.final .b-line:hover{border-color:#fff}
+
+footer{padding:28px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a:hover,footer button:hover{color:var(--ink)}
+footer button{font-size:14px;color:var(--ink-3)}
+
+/* mobilus lipnus mygtukas */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform var(--duration-slow) var(--ease)}
+.sticky.show{transform:none}
+.sticky .b{flex:1;height:48px;padding:0 14px;font-size:15px}
+
+/* slapukai */
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:none;justify-content:center;pointer-events:none}
+.ck.show{display:flex}
+.ck-box{pointer-events:auto;max-width:560px;width:100%;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ck-box p{flex:1 1 240px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.74)}
+.ck-box p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ck-btns{display:flex;gap:8px}
+.ck-btns button{height:38px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:500}
+.ck-no{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff}
+.ck-yes{background:#fff;color:var(--ink)}
+
+@media (min-width:600px){
+  :root{--gut:24px}
+  .call .num{display:inline}
+  .card{padding:24px 24px 22px}
+  .opt-fields{grid-template-columns:1fr 1fr}
+  .opts{gap:10px}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .fs{padding:66px 22px 24px}
+  .fs::before{top:22px;left:22px}
+  .done .row{flex-direction:row;justify-content:center}
+  .rv{flex-basis:62%}
+}
+@media (min-width:960px){
+  .hero{padding:48px 0 72px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{margin:18px 0 16px}
+  .lead{font-size:18px}
+  .lead-short{display:none}.lead-long{display:inline}
+  .trust{display:grid;gap:12px;margin-top:28px}
+  .trust li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink-2)}
+  .trust svg{flex:none;width:22px;height:22px;color:var(--acc);margin-top:1px}
+  .trust b{color:var(--ink);font-weight:500}
+  .card{padding:30px 30px 26px}
+  .q{font-size:24px}
+  section.sec{padding:88px 0}
+  .rv-nav{display:flex}
+  .rv{flex-basis:calc(50% - 7px)}
+  .rv-track{margin:0;padding:2px 0 8px;scroll-padding:0}
+  .final{flex-direction:row;align-items:center;justify-content:space-between;padding:40px 44px}
+  .final>div:first-child{max-width:560px}
+  .sticky{display:none}
+  footer{padding-bottom:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .okc{opacity:1}.okc path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#forma">Pereiti prie formos</a>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Karylo — pradžia"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" transform="translate(50 50)"><path d="M0,-9 C10,-9 17,-19 17,-31 C17,-41 10,-48 0,-48 C-10,-48 -17,-41 -17,-31 C-17,-19 -10,-9 0,-9Z"/><path transform="rotate(90)" d="M0,-9 C10,-9 17,-19 17,-31 C17,-41 10,-48 0,-48 C-10,-48 -17,-41 -17,-31 C-17,-19 -10,-9 0,-9Z"/><path transform="rotate(180)" d="M0,-9 C10,-9 17,-19 17,-31 C17,-41 10,-48 0,-48 C-10,-48 -17,-41 -17,-31 C-17,-19 -10,-9 0,-9Z"/><path transform="rotate(270)" d="M0,-9 C10,-9 17,-19 17,-31 C17,-41 10,-48 0,-48 C-10,-48 -17,-41 -17,-31 C-17,-19 -10,-9 0,-9Z"/></g></svg><span class="wm">karylo</span></a>
+    <a href="tel:+37060925279" class="call" data-ev="call-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Skambinti</span><span class="num">+370 609 25279</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i aria-hidden="true"></i>Nemokamai · per 48 val.</span>
+      <h1>Pamatykite savo naują svetainę <em>prieš mokėdami.</em></h1>
+      <p class="lead"><span class="lead-short">Užpildykite formą – paskambinsime ir per 48 val. parodysime pirmą versiją.</span><span class="lead-long">Užpildykite trumpą formą – paskambinsime, per 15 min. aptarsime, ko reikia, ir per 48 val. parodysime pirmą Jūsų svetainės versiją.</span></p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Nepatiks – nieko nemokate.</b> Pirmą versiją pamatote be avanso ir be įsipareigojimų.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Kaina nuo 500 €.</b> Tikslią sumą pasakome po pokalbio, ir ji nebesikeičia.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span><b>Tikri klientai visoje Lietuvoje</b> – nuo autoservisų iki masažo salonų. <a href="#darbai" style="color:var(--acc);text-decoration:underline;text-underline-offset:3px">Pažiūrėkite darbus</a></span></li>
+      </ul>
+    </div>
+
+    <div class="card" id="forma" aria-labelledby="q1">
+      <form id="lf" novalidate>
+        <div class="prog-row" aria-live="polite"><span><b id="stepNo">1</b> iš 3</span><span id="stepName">Paslauga</span></div>
+        <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+        <div class="steps" id="steps" data-page="1">
+          <!-- 1 žingsnis -->
+          <div class="step" data-step="1">
+            <h2 class="q" id="q1" tabindex="-1">Ko Jums reikia?</h2>
+            <p class="hint" id="h1">Galite pažymėti kelis.</p>
+            <div class="opts" id="opts" role="group" aria-labelledby="q1" aria-describedby="h1">
+              <button type="button" class="opt" aria-pressed="false" data-v="Nauja svetainė"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Nauja svetainė</span></button>
+              <button type="button" class="opt" aria-pressed="false" data-v="Atnaujinti dabartinę"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Atnaujinti dabartinę</span></button>
+              <button type="button" class="opt" aria-pressed="false" data-v="El. parduotuvė"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>El. parduotuvė</span></button>
+              <button type="button" class="opt" aria-pressed="false" data-v="Reklama"><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Reklama<small>Facebook ir Instagram</small></span></button>
+              <button type="button" class="opt wide" aria-pressed="false" data-v="Dar nežinau" data-solo><span class="bx"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg></span><span>Dar nežinau – patarkite</span></button>
+            </div>
+            <p class="err opts-err" id="optsE" role="alert"></p>
+            <button type="button" class="b b-acc next" id="toStep2">Toliau<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+
+          <!-- 2 žingsnis -->
+          <div class="step" data-step="2" inert>
+            <h2 class="q" id="q2" tabindex="-1">Kur Jums paskambinti?</h2>
+            <p class="hint">Paskambinsime per 24 val. ir trumpai aptarsime.</p>
+            <div class="fld"><label for="fName">Vardas</label><input id="fName" name="vardas" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" placeholder="Jūsų vardas" aria-describedby="fNameE"><p class="err" id="fNameE"></p></div>
+            <div class="fld"><label for="fTel">Telefonas</label><input id="fTel" name="telefonas" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+370 6XX XXXXX" aria-describedby="fTelE"><p class="err" id="fTelE"></p></div>
+            <div class="opt-fields">
+              <div class="fld"><label for="fBiz">Įmonės pavadinimas <span>nebūtina</span></label><input id="fBiz" name="imone" type="text" autocomplete="organization" enterkeyhint="next" placeholder="UAB „…“"></div>
+              <div class="fld"><label for="fUrl">Dabartinė svetainė <span>nebūtina</span></label><input id="fUrl" name="svetaine" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="pvz. jusuimone.lt"></div>
+            </div>
+            <button type="button" class="add-msg" id="addMsg" aria-expanded="false" aria-controls="msgPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Pridėti žinutę</button>
+            <div class="msg-panel" id="msgPanel"><div><div class="fld"><label for="fMsg">Žinutė <span>nebūtina</span></label><textarea id="fMsg" name="zinute" placeholder="Pvz. ką veikiate, ko norėtumėte svetainėje, iki kada reikia" disabled></textarea></div></div></div>
+            <div class="hp" aria-hidden="true"><label for="fHp">Nepildyti</label><input id="fHp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="acts">
+              <button type="button" class="back" id="toStep1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Atgal</button>
+              <button type="submit" class="b b-acc" id="send"><span class="spin" aria-hidden="true"></span><span id="sendLbl">Siųsti užklausą</span></button>
+            </div>
+            <p class="fine">Niekuo neįsipareigojate. Duomenis naudojame tik tam, kad susisiektume – <a href="/privatumo-politika" target="_blank" rel="noopener">privatumo politika</a>.</p>
+            <div class="fail" id="fail" role="alert" hidden>
+              <p>Nepavyko išsiųsti. Parašykite mums tiesiogiai – tekstas jau paruoštas:</p>
+              <div class="row"><a class="b b-acc b-sm" id="failWa" href="https://wa.me/37060925279" target="_blank" rel="noopener">WhatsApp</a><a class="b b-line b-sm" id="failMail" href="mailto:info@karylo.lt">El. laiškas</a><a class="b b-line b-sm" href="tel:+37060925279">Skambinti</a></div>
+            </div>
+          </div>
+
+          <!-- 3 žingsnis -->
+          <div class="step" data-step="3" inert>
+            <div class="done">
+              <div class="okc" id="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg></div>
+              <h2 class="q" id="q3" tabindex="-1">Ačiū! Užklausą gavome.</h2>
+              <p>Paskambinsime per 24 val. iš numerio <b>+370 609 25279</b>. Jei skubate – skambinkite patys.</p>
+              <div class="row"><a class="b b-acc" href="tel:+37060925279" data-ev="call-done">Skambinti dabar</a><a class="b b-line" href="#darbai">Pažiūrėti mūsų darbus</a></div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="toliau">
+  <div class="wrap">
+    <p class="kick">Kas bus toliau</p>
+    <h2 class="h2">Trys žingsniai iki naujos svetainės.</h2>
+    <ol class="flow">
+      <li class="fs"><h3>Paskambiname</h3><p>Per 24 val. nuo užklausos. Trumpai pasiklausiame, kuo užsiimate ir ko reikia.</p></li>
+      <li class="fs"><h3>15 min. pokalbis</h3><p>Aptariame Jūsų klientus, paslaugas ir ką svetainė turi daryti. Kainą pasakome iš karto.</p></li>
+      <li class="fs hl"><h3>Pirma versija nemokamai</h3><p>Per 48 val. parodome, kaip atrodys Jūsų svetainė. Nepatiks – nieko nemokate.</p><span class="px">Patiks – nuo 500 €</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="darbai" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Atsiliepimai</p>
+    <div class="rv-head"><h2 class="h2">Ką sako mūsų klientai</h2><div class="rv-nav"><button type="button" id="rvPrev" aria-label="Ankstesnis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button type="button" id="rvNext" aria-label="Kitas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+    <div class="rv-track" id="rvTrack" tabindex="0" role="region" aria-label="Klientų atsiliepimai ir svetainės – braukite">
+      <article class="rv"><a class="shot" href="https://siauresservisas.lt/" target="_blank" rel="noopener" tabindex="-1"><img src="/darbai/lp-siaures.jpg" alt="Šiaurės Servisas – kliento svetainė siauresservisas.lt" width="960" height="600" loading="lazy"></a><blockquote>„Superinis darbas, ačiū.“</blockquote><div class="who"><b>Šiaurės Servisas</b><span>Autoservisas, Kaunas</span><a href="https://siauresservisas.lt/" target="_blank" rel="noopener">siauresservisas.lt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+      <article class="rv"><a class="shot" href="https://ricardosvara.lt/" target="_blank" rel="noopener" tabindex="-1"><img src="/darbai/lp-ricardas.jpg" alt="Ričardo Švara – kliento svetainė ricardosvara.lt" width="960" height="600" loading="lazy"></a><blockquote>„Greitas ir kompetentingas darbas.“</blockquote><div class="who"><b>Ričardas J.</b><span>Ričardo Švara, valymo paslaugos, Kėdainiai</span><a href="https://ricardosvara.lt/" target="_blank" rel="noopener">ricardosvara.lt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+      <article class="rv"><a class="shot" href="https://www.gydanciurankuprisilietimas.lt/" target="_blank" rel="noopener" tabindex="-1"><img src="/darbai/lp-prisilietimas.jpg" alt="Gydančių rankų prisilietimas – kliento svetainė gydanciurankuprisilietimas.lt" width="960" height="600" loading="lazy"></a><blockquote>„Dėkoju už kantrybę ir skirtą laiką svetainės kūrime. Buvo malonu bendradarbiauti.“</blockquote><div class="who"><b>Irmantas E.</b><span>Gydančių rankų prisilietimas, masažai, Šiauliai</span><a href="https://www.gydanciurankuprisilietimas.lt/" target="_blank" rel="noopener">gydanciurankuprisilietimas.lt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+      <article class="rv"><a class="shot" href="https://dnlauto.lt/" target="_blank" rel="noopener" tabindex="-1"><img src="/darbai/lp-dnl.jpg" alt="DNL Detailing – kliento svetainė dnlauto.lt" width="960" height="600" loading="lazy"></a><h3>DNL Detailing</h3><div class="who"><span>Automobilių detailingas, Šiauliai</span><a href="https://dnlauto.lt/" target="_blank" rel="noopener">dnlauto.lt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+      <article class="rv"><a class="shot" href="https://keturraciupramogos.lt/" target="_blank" rel="noopener" tabindex="-1"><img src="/darbai/keturraciai.jpg" alt="Keturračių pramogos – kliento svetainė keturraciupramogos.lt" width="960" height="600" loading="lazy"></a><h3>Keturračių pramogos</h3><div class="who"><span>Keturračių nuoma ir turai, prie Kauno</span><a href="https://keturraciupramogos.lt/" target="_blank" rel="noopener">keturraciupramogos.lt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+    </div>
+    <div class="rv-dots" id="rvDots"></div>
+    <a class="rv-all" href="/darbai">Visos mūsų klientų svetainės<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="sec" id="duk" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">DUK</p>
+    <h2 class="h2">Dažniausi klausimai</h2>
+    <div class="faq">
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="a1" id="b1">Ar užklausa mane kuo nors įpareigoja?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="pn" id="a1" role="region" aria-labelledby="b1"><div><p>Ne. Užklausa – tik prašymas paskambinti. Pirmą versiją pamatote nemokamai, o mokate tik tada, kai ji patinka ir sutariame kainą.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="a2" id="b2">Kiek kainuoja?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="pn" id="a2" role="region" aria-labelledby="b2"><div><p>Svetainė – nuo 500 €. Vizitinė svetainė 500–800 €, verslo svetainė 800–1 500 €, el. parduotuvė 1 500–2 500 €. Tikslią kainą pasakome po 15 minučių pokalbio, ir ji nebesikeičia. Daugiau – <a href="/kainos" style="color:var(--acc);text-decoration:underline">kainų puslapyje</a>.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="a3" id="b3">Per kiek laiko pamatysiu pirmą versiją?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="pn" id="a3" role="region" aria-labelledby="b3"><div><p>Per 48 valandas nuo pokalbio. Pilnai paleidžiame vidutiniškai per 7 darbo dienas.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="a4" id="b4">Turiu svetainę – ką daryti?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="pn" id="a4" role="region" aria-labelledby="b4"><div><p>Formoje pažymėkite „Atnaujinti dabartinę“ ir įrašykite jos adresą. Peržiūrėsime ją prieš skambutį ir pasakysime, ką verta keisti. Dažnai užtenka atnaujinti dizainą ir tekstus, o domenas ir el. paštas lieka tie patys.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false" aria-controls="a5" id="b5">Ar darote automatizacijas?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="pn" id="a5" role="region" aria-labelledby="b5"><div><p>Taip. Automatizuojame užsakymų priėmimą, sąskaitas, laiškus klientams ir kitą rutiną – jungiame prie to, ką jau naudojate. Pirma nemokamai parodome, kaip tai veiktų su Jūsų pavyzdžiu. Daugiau – <a href="/automatizacijos" style="color:var(--acc);text-decoration:underline">automatizacijų puslapyje</a>.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <div><h2>Pradėkim nuo pokalbio.</h2><p>Užtrunka 30 sekundžių. Pirma versija – nemokamai.</p></div>
+      <div class="row"><a class="b b-acc" href="#forma" data-goform>Užpildyti formą</a><a class="b b-line" href="tel:+37060925279">+370 609 25279</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Karylo · <a href="mailto:info@karylo.lt">info@karylo.lt</a> · <a href="tel:+37060925279">+370 609 25279</a></span>
+    <nav aria-label="Poraštė"><a href="/">karylo.lt</a><a href="/darbai">Darbai</a><a href="/privatumo-politika">Privatumo politika</a><button type="button" id="ckOpen">Slapukų nustatymai</button></nav>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <a class="b b-line" href="tel:+37060925279" tabindex="-1">Skambinti</a>
+  <a class="b b-acc" href="#forma" data-goform tabindex="-1">Užpildyti formą</a>
+</div>
+
+<div class="ck" id="ck" role="dialog" aria-label="Slapukai">
+  <div class="ck-box">
+    <p>Naudojame vieną Meta (Facebook) slapuką – tik tam, kad matytume, ar mūsų reklama atveda žmones. Jis įsijungia tik Jums sutikus. <a href="/privatumo-politika">plačiau</a></p>
+    <div class="ck-btns"><button class="ck-no" id="ckNo">atmesti</button><button class="ck-yes" id="ckYes">sutinku</button></div>
+  </div>
+</div>
+
+<script>
+/* Meta Pixel su sutikimu (tas pats blokas kaip index.html). ID – failo viršuje, window.KARYLO_PIXEL_ID */
+(function(){
+  var PIXEL_ID = window.KARYLO_PIXEL_ID, KEY = 'karylo-ck', box = document.getElementById('ck');
+  function pixel(){
+    if(!PIXEL_ID || window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID); fbq('init', '2264502340971809'); /* ponytail: 2-as pixel – Karylo.lt portfelio dataset, kurį jungiam prie ad account; vieną vėliau išmesti */ fbq('track', 'PageView');
+  }
+  function show(){ box.classList.add('show'); }
+  document.getElementById('ckYes').onclick = function(){ try{ localStorage.setItem(KEY, 'yes'); }catch(e){} box.classList.remove('show'); pixel(); };
+  document.getElementById('ckNo').onclick = function(){ try{ localStorage.setItem(KEY, 'no'); }catch(e){} box.classList.remove('show'); };
+  document.getElementById('ckOpen').onclick = show;
+  if(!PIXEL_ID){ document.getElementById('ckOpen').hidden = true; return; }
+  var c = null; try{ c = localStorage.getItem(KEY); }catch(e){}
+  if(c === 'yes') pixel(); else if(c !== 'no') show();
+})();
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var track = function(ev, custom, eid){ try{ if(window.fbq) custom ? fbq('trackCustom', ev) : fbq('track', ev, {}, eid ? { eventID: eid } : undefined); }catch(e){} };
+  var cookie = function(k){ var m = document.cookie.match('(?:^|; )' + k + '=([^;]*)'); return m ? m[1] : ''; };
+  var va = function(n, d){ try{ window.va && window.va('event', { name: n, data: d || {} }); }catch(e){} };
+  $('yr').textContent = new Date().getFullYear();
+  addEventListener('scroll', function(){ document.body.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
+
+  /* žingsniai */
+  var steps = $('steps'), segs = document.querySelectorAll('.prog i'), names = ['Paslauga', 'Kontaktai', 'Išsiųsta'], step2Seen = false;
+  function go(n){
+    steps.dataset.page = n;
+    document.querySelectorAll('.step').forEach(function(s){ s.toggleAttribute('inert', +s.dataset.step !== n); });
+    segs.forEach(function(s, i){ s.classList.toggle('on', i < n); });
+    $('stepNo').textContent = n; $('stepName').textContent = names[n - 1];
+    if($('forma').getBoundingClientRect().top < 60) toForm();
+    setTimeout(function(){ $('q' + n).focus({ preventScroll: true }); }, 60);
+    if(n === 2 && !step2Seen){ step2Seen = true; track('FormStep2', true); va('Pradekim step 2'); }
+  }
+  /* ponytail: window.scrollTo, ne scrollIntoView – šis paslinktų hero vidų (overflow) */
+  function toForm(){ scrollTo({ top: $('forma').getBoundingClientRect().top + scrollY - 72, behavior: 'smooth' }); }
+  function shake(el){ el.classList.remove('is-shaking'); void el.offsetWidth; el.classList.add('is-shaking'); }
+  document.addEventListener('animationend', function(e){ e.target.classList.remove('is-shaking'); });
+
+  /* 1: pasirinkimai (kelis; „Dar nežinau“ – vienas) */
+  var opts = [].slice.call(document.querySelectorAll('.opt'));
+  opts.forEach(function(o){ o.addEventListener('click', function(){
+    var on = o.getAttribute('aria-pressed') !== 'true';
+    o.setAttribute('aria-pressed', on);
+    if(on) opts.forEach(function(x){ if(x !== o && (o.hasAttribute('data-solo') || x.hasAttribute('data-solo'))) x.setAttribute('aria-pressed', 'false'); });
+    $('optsE').textContent = '';
+  }); });
+  var chosen = function(){ return opts.filter(function(o){ return o.getAttribute('aria-pressed') === 'true'; }).map(function(o){ return o.dataset.v; }); };
+  $('toStep2').addEventListener('click', function(){
+    if(!chosen().length){ $('optsE').textContent = 'Pažymėkite bent vieną variantą.'; shake($('opts')); return; }
+    go(2);
+  });
+  $('toStep1').addEventListener('click', function(){ go(1); });
+
+  /* žinutė */
+  $('addMsg').addEventListener('click', function(){
+    var open = this.getAttribute('aria-expanded') !== 'true';
+    this.setAttribute('aria-expanded', open); $('msgPanel').classList.toggle('open', open);
+    $('fMsg').disabled = !open; if(open) setTimeout(function(){ $('fMsg').focus(); }, 120);
+  });
+
+  /* 2: validacija + siuntimas */
+  function err(id, msg){
+    var i = $(id); $(id + 'E').textContent = msg || ''; i.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if(msg) shake(i.parentElement);
+  }
+  ['fName', 'fTel'].forEach(function(id){ $(id).addEventListener('input', function(){ if(this.getAttribute('aria-invalid') === 'true') err(id, ''); }); });
+  var utm = {}; var qs = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function(k){ if(qs.get(k)) utm[k] = qs.get(k); });
+
+  var sending = false;
+  $('lf').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(steps.dataset.page !== '2' || sending) return;
+    var v = { n: $('fName').value.trim(), p: $('fTel').value.trim(), b: $('fBiz').value.trim(), u: $('fUrl').value.trim(), m: $('fMsg').disabled ? '' : $('fMsg').value.trim() }, bad = [];
+    err('fName', v.n ? '' : 'Įrašykite vardą.'); if(!v.n) bad.push('fName');
+    var pOk = v.p.replace(/\D/g, '').length >= 8;
+    err('fTel', pOk ? '' : 'Įrašykite telefono numerį, pvz. +370 612 34567.'); if(!pOk) bad.push('fTel');
+    if(bad.length){ $(bad[0]).focus(); return; }
+    var name = v.n.split(' ')[0];
+    if($('fHp').value){ done(name); return; } // botų spąstai
+    var svc = chosen().join(', ');
+    var msg = 'Sveiki, norėčiau nemokamos pirmos versijos.\nReikia: ' + svc + '\nVardas: ' + v.n + '\nTelefonas: ' + v.p
+      + (v.b ? '\nĮmonė: ' + v.b : '') + (v.u ? '\nSvetainė: ' + v.u : '') + (v.m ? '\nŽinutė: ' + v.m : '');
+    $('failWa').href = 'https://wa.me/37060925279?text=' + encodeURIComponent(msg);
+    $('failMail').href = 'mailto:info@karylo.lt?subject=' + encodeURIComponent('Užklausa – nemokama pirma versija') + '&body=' + encodeURIComponent(msg);
+    $('fail').hidden = true; sending = true; $('send').disabled = true; $('send').classList.add('is-loading'); $('sendLbl').textContent = 'Siunčiama…';
+    var body = { _subject: 'Karylo REKLAMA leadas – /pradekim', _template: 'table', _captcha: 'false',
+      Paslaugos: svc, Vardas: v.n, Telefonas: v.p, 'Įmonė': v.b || '–', 'Svetainė': v.u || '–', 'Žinutė': v.m || '–',
+      Puslapis: location.pathname, utm_source: utm.utm_source || '–', utm_medium: utm.utm_medium || '–', utm_campaign: utm.utm_campaign || '–',
+      utm_content: utm.utm_content || '–', utm_term: utm.utm_term || '–', fbclid: utm.fbclid || '–' };
+    /* Conversions API: tas pats event_id naršyklei ir serveriui (Meta dedup). Serveris siunčia tik su slapukų sutikimu. */
+    var eid = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8), ck = ''; try{ ck = localStorage.getItem('karylo-ck') || ''; }catch(e){}
+    body._eid = eid; body._ck = ck; body._fbp = cookie('_fbp'); body._fbc = cookie('_fbc'); body._url = location.href;
+    /* ponytail: 12 s riba – FormSubmit kartais kabo (522); tada rodom WhatsApp/el. laiško/skambučio atsarginį kelią */
+    var ac = window.AbortController ? new AbortController() : null, tm = ac && setTimeout(function(){ ac.abort(); }, 12000);
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ac ? ac.signal : undefined })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(!d || String(d.success) !== 'true') throw new Error('lead'); done(name);
+        track('Lead', false, eid); va('Pradekim lead', { svc: svc, src: utm.utm_content || utm.utm_campaign || '' }); })
+      .catch(function(){ var x = $('fail'); x.hidden = false; x.scrollIntoView({ block: 'center', behavior: 'smooth' }); })
+      .then(function(){ clearTimeout(tm); sending = false; $('send').disabled = false; $('send').classList.remove('is-loading'); $('sendLbl').textContent = 'Siųsti užklausą'; });
+  });
+  function done(name){
+    $('q3').textContent = 'Ačiū, ' + name + '! Užklausą gavome.';
+    go(3); $('okc').dataset.state = 'in';
+  }
+
+  /* DUK */
+  document.querySelectorAll('.fq button').forEach(function(b){ b.addEventListener('click', function(){
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open); b.parentElement.classList.toggle('open', open);
+  }); });
+
+  /* „Užpildyti formą“ → į formą ir fokusas */
+  document.querySelectorAll('[data-goform]').forEach(function(a){ a.addEventListener('click', function(e){
+    e.preventDefault(); toForm();
+    setTimeout(function(){ var n = steps.dataset.page; (n === '2' ? $('fName') : $('q' + n)).focus({ preventScroll: true }); }, 450);
+  }); });
+
+  /* lipnus mygtukas mobile: rodomas, kai forma nebematoma */
+  var st = $('sticky');
+  if('IntersectionObserver' in window) new IntersectionObserver(function(en){
+    var hide = en[0].isIntersecting; st.classList.toggle('show', !hide); st.setAttribute('aria-hidden', hide);
+    st.querySelectorAll('a').forEach(function(a){ a.tabIndex = hide ? -1 : 0; });
+  }, { threshold: 0.15 }).observe($('forma'));
+  /* atsiliepimų karuselė: scroll-snap + taškai/rodyklės */
+  (function(){
+    var tr = $('rvTrack'), cards = [].slice.call(tr.children), dots = $('rvDots');
+    var pos = function(i){ return cards[i].offsetLeft - cards[0].offsetLeft; };
+    cards.forEach(function(c, i){ var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Kortelė ' + (i + 1)); d.onclick = function(){ to(i); }; dots.appendChild(d); });
+    function idx(){ var best = 0; cards.forEach(function(c, i){ if(Math.abs(pos(i) - tr.scrollLeft) < Math.abs(pos(best) - tr.scrollLeft)) best = i; }); return best; }
+    function to(i){ tr.scrollTo({ left: pos(i), behavior: 'smooth' }); }
+    function upd(){ var end = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4, i = end ? cards.length - 1 : idx();
+      [].forEach.call(dots.children, function(d, k){ d.setAttribute('aria-current', k === i); });
+      $('rvPrev').disabled = tr.scrollLeft < 4; $('rvNext').disabled = end; }
+    $('rvPrev').onclick = function(){ to(Math.max(0, idx() - 1)); };
+    $('rvNext').onclick = function(){ to(Math.min(cards.length - 1, idx() + 1)); };
+    tr.addEventListener('scroll', function(){ requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd); upd();
+  })();
+  document.querySelectorAll('[data-ev]').forEach(function(a){ a.addEventListener('click', function(){ va('Pradekim ' + a.dataset.ev); }); });
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
