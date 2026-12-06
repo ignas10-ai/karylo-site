@@ -1,0 +1,63 @@
+# Kasdienis karylo.lt blogo straipsnis (2026-12-06). Kompiuteris nereikalingas.
+# eile/*.json (data <= šiandien) -> publish.mjs -> commit/push -> Vercel deploy -> patikra -> Telegram.
+name: Blogas kasdien
+on:
+  schedule:
+    - cron: '0 6 * * *'   # 08:00 LT žiemą (09:00 vasarą). GitHub gali vėluoti iki ~30 min.
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: blogas
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Viršelių įrankiai
+        run: pip install pillow playwright && python -m playwright install --with-deps chromium
+      - name: Publikuoti
+        id: pub
+        run: |
+          out=$(node _build/blog/publish.mjs)
+          echo "$out"
+          echo "slug=$(echo "$out" | sed -n 's/^PUBLISHED //p')" >> "$GITHUB_OUTPUT"
+          echo "left=$(echo "$out" | sed -n 's/^LIKO //p')" >> "$GITHUB_OUTPUT"
+      - name: Commit + push (Vercel deploy'ina pats)
+        if: steps.pub.outputs.slug != ''
+        run: |
+          git config user.name "karylo-blogas"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Blogas: ${{ steps.pub.outputs.slug }}"
+          git push
+      - name: Patikra gyvai
+        if: steps.pub.outputs.slug != ''
+        run: |
+          url="https://karylo.lt/blogas/${{ steps.pub.outputs.slug }}"
+          for i in $(seq 1 40); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "$url")" = 200 ] && echo "OK $url" && exit 0
+            sleep 15
+          done
+          echo "Neatsirado per 10 min: $url"; exit 1
+      - name: Telegram
+        if: always()
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SLUG: ${{ steps.pub.outputs.slug }}
+          LEFT: ${{ steps.pub.outputs.left }}
+          STATUS: ${{ job.status }}
+        run: |
+          [ -z "$TG_TOKEN" ] && { echo "Telegram secrets nenustatyti"; exit 0; }
+          if [ "$STATUS" != success ]; then msg="❌ Blogo publikavimas nepavyko: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          elif [ -n "$SLUG" ]; then msg="✅ Naujas straipsnis gyvai: https://karylo.lt/blogas/$SLUG
+          Eilėje liko: $LEFT"
+          else msg=""; fi
+          if [ -n "$LEFT" ] && [ "$LEFT" -lt 3 ]; then msg="$msg
+          ✍️ Blogo eilėje liko $LEFT. Parašyk Claude: „parašyk blogų partiją“."; fi
+          [ -n "$msg" ] && curl -s -X POST "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$msg" > /dev/null || true
