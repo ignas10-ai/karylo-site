@@ -95,10 +95,11 @@ page = replaceOnce(page, /<meta property="og:description" content="[^"]*">/, `<m
 page = replaceOnce(page, /<meta property="article:published_time" content="[^"]*">/, `<meta property="article:published_time" content="${q.date}">`);
 page = replaceOnce(page, /<meta property="article:section" content="[^"]*">/, `<meta property="article:section" content="${q.cat}">`);
 page = replaceOnce(page, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`);
+// Šablono nuorodos keičiamos PRIEŠ įdedant straipsnį: jis pats gali turėti nuorodą į šabloninį straipsnį (12-26 pataisa)
+page = page.replaceAll(`/blogas/${TPL_SLUG}`, `/blogas/${q.slug}`).replaceAll(`/blogas/img/${TPL_SLUG}.webp`, img);
 page = replaceOnce(page, /<article class="post">[\s\S]*?<\/article>/, article);
 // LT/EN perjungiklio EN meta: straipsnis tik LT, tai EN = tas pats
 page = replaceOnce(page, /en: \{ title: "[^"]*", desc: "[^"]*" \}/, `en: { title: ${JSON.stringify(q.seo_title)}, desc: ${JSON.stringify(q.desc)} }`);
-page = page.replaceAll(`/blogas/${TPL_SLUG}`, `/blogas/${q.slug}`).replaceAll(`/blogas/img/${TPL_SLUG}.webp`, img);
 if (/nerodoma Google|Septyni patikrinimai/.test(page.replace(article, ''))) throw new Error('šablono tekstas liko puslapyje');
 
 // ── blogas.html: kortelė + JSON-LD ──
