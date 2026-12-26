@@ -168,9 +168,33 @@
   </url>
   <url>
     <loc>https://karylo.lt/blogas</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://karylo.lt/blogas/rezervaciju-sistema-svetaineje</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://karylo.lt/blogas/google-zemelapiai-vietiniam-verslui</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://karylo.lt/blogas/kodel-svetaine-neatnesa-klientu</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://karylo.lt/blogas/mokejimai-internetu-svetaineje</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://karylo.lt/blogas/svetaine-telefone</loc>

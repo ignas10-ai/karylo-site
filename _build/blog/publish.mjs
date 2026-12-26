@@ -19,7 +19,8 @@ const MONTHS = ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'biržel
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Vilnius' }); // YYYY-MM-DD
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dateLt = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${y} m. ${MONTHS[m - 1]} ${dd} d.`; };
-const read = (f) => fs.readFileSync(f, 'utf8');
+// Windows checkout duoda CRLF, o žemiau esantys šablonai ieško \n (12-26 pataisa: dėl to krito paleidimas iš PC)
+const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const write = (f, s) => fs.writeFileSync(f, s, 'utf8');
 function replaceOnce(s, re, to) {
   if (!re.test(s)) throw new Error(`nerasta: ${re}`);
@@ -130,7 +131,7 @@ index = replaceOnce(index, /  "blogPost": \[\n/, `  "blogPost": [\n${ldItem}`);
 let sm = read(path.join(SITE, 'sitemap.xml'));
 const smRe = /(<loc>https:\/\/karylo\.lt\/blogas<\/loc>\s*<lastmod>)[^<]*(<\/lastmod>[\s\S]*?<\/url>\n)/;
 if (!smRe.test(sm)) throw new Error('sitemap: nerastas /blogas įrašas');
-sm = sm.replace(smRe, (_, a, b) => `${a}${q.date}${b}  <url>\n    <loc>${url}</loc>\n    <lastmod>${q.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`);
+sm = sm.replace(smRe, (_, a, b) => `${a}${today}${b}  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`);
 
 write(outFile, page);
 write(path.join(SITE, 'blogas.html'), index);
