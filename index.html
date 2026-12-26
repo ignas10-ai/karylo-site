@@ -1226,6 +1226,12 @@ h3,h4{font-weight:600;letter-spacing:-.02em}
 @media(max-width:900px){.sticky-bar{transition:transform .3s var(--ease)}body.prad .sticky-bar{transform:translateY(110%)}body.prad .kchat-btn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}
 @media(prefers-reduced-motion:reduce){.lk-ph,.lk-c,.lk-c.on,.sticky-bar{transition:none}}
 </style>
+<style id="namas">
+.nm{margin-top:44px}.nm .bw{margin-top:0}.nm .bv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.nm .bv.on canvas{opacity:1}
+.nm .bn{justify-content:flex-start;gap:44px}.nm.live{height:calc(100svh + 1700px)}.nm.live .nm-s{position:sticky;top:88px}.nm.live .bv{aspect-ratio:auto;height:min(calc(100svh - 112px),56.25vw,820px)}
+@media(max-width:760px){.nm{margin-top:28px}.nm.live{height:calc(100svh + 1250px)}.nm.live .nm-s{top:76px}.nm .bw{overflow:visible;box-shadow:none;border-radius:0}.nm .bv{border-radius:16px;overflow:hidden}.nm.live .bv{height:min(calc(100svh - 330px),120vw)}.nm .bn{position:static;background:none;color:var(--ink);padding:16px 0 0;gap:14px}.nm .bn p b{font-size:26px}.nm .bn p span{color:var(--ink-2)}.nm .bn .b{background:var(--ink);color:#fff}}
+@media(max-height:560px){.nm.live .nm-s{top:70px}.nm.live .bv{height:calc(100svh - 84px)}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#turinys" data-en="Skip to content">Pereiti prie turinio</a>
@@ -1337,8 +1343,8 @@ h3,h4{font-weight:600;letter-spacing:-.02em}
   <div class="wrap">
     <div class="sec-head"><h2 class="h2s" data-rv><span data-en="Our own">Mūsų</span> <em class="it" data-en="example">pavyzdys</em></h2>
     <p class="pvz-p" data-en="Turn the building around, open a floor and look around the rooms. We can build a page like this for your project too.">Apsukate namą, atidarote aukštą ir apsidairote kambariuose. Tokį puslapį galime sukurti ir Jūsų projektui.</p></div>
-    <div class="bw"><a class="bv" href="https://nemunas.karylo.lt/" target="_blank" rel="noopener" aria-label="Atidaryti pavyzdį „Namai prie Nemuno“" data-en-label="Open the example"><picture><source media="(max-width:760px)" srcset="/pavyzdys/bokstas-m.webp"><img src="/pavyzdys/bokstas.webp" alt="Daugiabutis prie upės, vaizdas iš viršaus" width="2400" height="1350" loading="lazy"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="/pavyzdys/bokstas.mp4"></video></a>
-    <div class="bn"><p><b>Namai prie Nemuno</b><span data-en="The building and flats are invented, this is not a client project.">Namas ir butai sugalvoti, tai ne kliento projektas.</span></p><a class="b b-white" href="https://nemunas.karylo.lt/" target="_blank" rel="noopener"><span class="roll"><span data-en="Explore the building">Apžiūrėti namą</span><span aria-hidden="true" data-en="Explore the building">Apžiūrėti namą</span></span></a></div></div>
+    <div class="nm"><div class="nm-s"><div class="bw"><a class="bv" href="https://nemunas.karylo.lt/" target="_blank" rel="noopener" aria-label="Atidaryti pavyzdį „Namai prie Nemuno“" data-en-label="Open the example"><picture><source media="(max-width:760px)" srcset="/pavyzdys/bokstas-m.webp"><img src="/pavyzdys/bokstas.webp" alt="Daugiabutis prie upės, vaizdas iš viršaus" width="2400" height="1350" loading="lazy"></picture><canvas aria-hidden="true"></canvas></a>
+    <div class="bn"><p><b>Namai prie Nemuno</b><span data-en="The building and flats are invented, this is not a client project.">Namas ir butai sugalvoti, tai ne kliento projektas.</span></p><a class="b b-white" href="https://nemunas.karylo.lt/" target="_blank" rel="noopener"><span class="roll"><span data-en="Explore the building">Apžiūrėti namą</span><span aria-hidden="true" data-en="Explore the building">Apžiūrėti namą</span></span></a></div></div></div></div>
   </div>
 </section>
 <section class="dark" id="procesas">
@@ -2547,7 +2553,18 @@ addEventListener('scroll', function(){ document.body.classList.toggle('scrolled'
   document.querySelectorAll('[data-rv]:not([data-rv-kid]),[data-rv-kids]').forEach(function(el){ io.observe(el); });
 })();
 </script>
-<script>(function(){var a=document.querySelector('.bv');if(!a)return;var v=a.querySelector('video'),m=0;if(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window))return;function go(){if(m&&v.src&&v.paused&&!v.ended)v.play().catch(function(){})}v.addEventListener('playing',function(){a.classList.add('on')});v.addEventListener('canplay',go);new IntersectionObserver(function(E){if(E[E.length-1].isIntersecting&&!v.src){v.preload='auto';v.src=v.dataset.src}},{rootMargin:'600px'}).observe(a);new IntersectionObserver(function(E){var e=E[E.length-1];if(e.intersectionRatio>=.55){m=1;go()}else if(!e.isIntersecting){m=0;v.pause();a.classList.remove('on');if(v.src)v.currentTime=0}},{threshold:[0,.55]}).observe(a)})();</script>
+<script>(function(){var N=document.querySelector('.nm');if(!N||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window)||!CSS.supports('position','sticky'))return;
+N.classList.add('live');var A=N.querySelector('.bv'),C=A.querySelector('canvas'),X=C.getContext('2d'),m=A.offsetWidth<A.offsetHeight*.92,k=m?'m':'d',n=m?66:83,turn=41,F=[],cur=0,drawn=-1,run=0,near=false,D='/pavyzdys/namas/';
+C.width=m?660:1280;C.height=m?792:720;
+function load(i){return new Promise(function(ok){if(F[i])return ok();var g=new Image();g.src=D+k+(i<10?'0':'')+i+'.webp';(g.decode?g.decode():new Promise(function(y,z){g.onload=y;g.onerror=z})).then(function(){F[i]=g;if(near)kick();ok()},ok)})}
+function all(){var q=[],seen={};[8,4,2,1].forEach(function(st){for(var i=0;i<n;i+=st)if(!seen[i]){seen[i]=1;q.push(i)}});function next(){if(q.length)load(q.shift()).then(next)}for(var w=0;w<5;w++)next()}
+function goal(){var r=N.getBoundingClientRect(),H=N.firstElementChild.offsetHeight,top=parseFloat(getComputedStyle(N.firstElementChild).top)||0,from=innerHeight*.75,to=top-(r.height-H);var p=(from-r.top)/(from-to);p=Math.max(0,Math.min(1,p*1.06));var t=.56;return p<t?p/t*turn:turn+(p-t)/(1-t)*(n-1-turn)}
+function draw(){var w=Math.round(cur),b=-1;for(var d=0;d<n;d++){if(F[w-d]){b=w-d;break}if(F[w+d]){b=w+d;break}}if(b<0||b===drawn)return;X.drawImage(F[b],0,0,C.width,C.height);drawn=b;C.dataset.k=b;if(!A.classList.contains('on'))A.classList.add('on')}
+function tick(){var g=goal(),d=g-cur;cur=Math.abs(d)<.05?g:cur+d*.2;draw();if(near&&cur!==g)requestAnimationFrame(tick);else run=0}
+function kick(){if(!run){run=1;requestAnimationFrame(tick)}}
+new IntersectionObserver(function(E,o){if(E[E.length-1].isIntersecting){o.disconnect();all()}},{rootMargin:'1200px'}).observe(N);
+new IntersectionObserver(function(E){near=E[E.length-1].isIntersecting;if(near)kick()},{rootMargin:'100px'}).observe(N);
+addEventListener('scroll',function(){if(near)kick()},{passive:true});addEventListener('resize',function(){if(near)kick()})})();</script>
 
 <script>(function(){var W=document.querySelector('.lk');if(!W)return;var S=W.querySelector('.lk-s'),P=[].slice.call(W.querySelectorAll('.lk-ph')),C=[].slice.call(W.querySelectorAll('.lk-c')),n=P.length,cur=0,t=0,stop=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function on(k){cur=(k+n)%n;P.forEach(function(p,i){var d=(i-cur+n)%n;p.dataset.p=d>n/2?d-n:d});C.forEach(function(c,i){c.classList.toggle('on',i===cur);c.inert=i!==cur})}
