@@ -16,6 +16,7 @@ assets_variklis/
 v2-shots/
 v2-shots$n.png
 *.mp4
+!pavyzdys/bokstas.mp4
 *.mov
 shot-*.png
 thumb-*.jpg

@@ -13,6 +13,7 @@ organic-posts
 v2-shots
 v2-shots$n.png
 *.mp4
+!pavyzdys/bokstas.mp4
 ad-reel.html
 ad-v-a.html
 ad-v-b.html
