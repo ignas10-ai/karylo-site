@@ -1771,7 +1771,8 @@ function langElements() {
   return document.querySelectorAll('[data-en]');
 }
 langElements();
-let currentLang = (/\/en$/.test(location.pathname.replace(/\/+$/, ''))) ? 'en' : (localStorage.getItem('karylo-lang') || 'lt');
+// karylo.lt visada atsidaro lietuviškai, /en – angliškai; įsiminta kalba čia nebesvarbi
+let currentLang = (/\/en$/.test(location.pathname.replace(/\/+$/, ''))) ? 'en' : 'lt';
 function setLang(lang) {
   currentLang = lang;
   localStorage.setItem('karylo-lang', lang);
@@ -1807,7 +1808,7 @@ function setMeta(lang) {
   if (c) c.href = lang === 'en' ? 'https://karylo.lt/en' : 'https://karylo.lt/';
 }
 langButtons.forEach(btn => { btn.addEventListener('click', () => setMeta(btn.dataset.lang)); });
-if (currentLang !== 'lt') { setLang(currentLang); }
+if (currentLang !== 'lt') { setLang(currentLang); } else { try { localStorage.setItem('karylo-lang', 'lt'); } catch(e){} }
 setMeta(currentLang);
 
 // ═══ MOBILUS MENIU ═══

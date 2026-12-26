@@ -37,6 +37,7 @@ def body(t):
     return re.sub(r'aria-label="([^"]*)"(?! data-lt-label)',lambda m:f'aria-label="{AR.get(m[1],m[1])}"',t)
 parts=re.split(r'(<(?:script|style)\b.*?</(?:script|style)>)',s,flags=re.S);s=''.join(x if i%2 else body(x) for i,x in enumerate(parts))
 r('<a href="/en" hreflang="en">English</a>','''<a href="/" hreflang="lt" onclick="try{localStorage.setItem('karylo-lang','lt')}catch(e){}">Lietuviškai</a>''')
+r('<a href="/" class="brand"','<a href="/en" class="brand"',2);r('<a class="m-link" href="/"','<a class="m-link" href="/en"')
 (R/'en.html').write_text(s,encoding='utf-8',newline='\n')
 b=re.sub(r'<(script|style)\b.*?</\1>','',s,flags=re.S)
 print('isversta',n,'| liko LT aria:',sorted({x for x in re.findall(r'aria-label="([^"]*)"',b) if re.search('[ąčęėįšųūž]',x,re.I)}))
