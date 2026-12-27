@@ -1,19 +1,22 @@
-// Kasdienis blogo publikavimas (2026-12-06). Paima VIENĄ seniausią eilės straipsnį, kurio data <= šiandien,
-// iš eile/*.json, sukuria blogas/<slug>.html pagal gyvo straipsnio šabloną, viršelį (covers.py --json),
-// kortelę blogas.html, įrašą sitemap.xml; JSON perkelia į eile/paskelbta/.
-// Spausdina "PUBLISHED <slug>" ir "LIKO <n>". Deploy daro scripts/blog-daily.ps1.
+// Kasdienis blogo publikavimas (2026-12-06, nesustojantis nuo 2026-12-27).
+// Per dieną paskelbia ne daugiau kaip VIENĄ straipsnį: seniausią tvarkingą iš eile/*.json. Data faile = tik eilės tvarka.
+// Netvarkingą straipsnį perkelia į eile/sugede/ ir ima kitą, todėl viena klaida eilės nebesustabdo.
+// Kuria blogas/<slug>.html pagal gyvo straipsnio šabloną, viršelį (covers.py --json), kortelę blogas.html, sitemap.xml įrašą.
+// Spausdina "PUBLISHED <slug>", "SUGEDES <failas>: <kodėl>", "JAU_SIANDIEN", "TUSCIA", "LIKO <n>".
+// `--reikia` nieko nekeičia, tik pasako "REIKIA" arba "NEREIKIA". Paleidžia blogas.yml ir atsarginis scripts/blog-daily.ps1.
 // ⚠️ build.py NEleisti: jis pasenęs (v15) ir perrašo gyvą v19 blogą.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { check } from './check.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '../..');
 const QUEUE = path.join(HERE, 'eile');
 const DONE = path.join(QUEUE, 'paskelbta');
+const BROKEN = path.join(QUEUE, 'sugede');
 const TPL_SLUG = 'svetaine-nerodoma-google';
-const CATS = ['Kainos', 'Google matomumas', 'Planavimas', 'Funkcijos', 'Platformos'];
 const MONTHS = ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'];
 
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Vilnius' }); // YYYY-MM-DD
@@ -28,19 +31,27 @@ function replaceOnce(s, re, to) {
 }
 
 fs.mkdirSync(DONE, { recursive: true });
-const queue = fs.readdirSync(QUEUE).filter((f) => f.endsWith('.json'))
-  .map((f) => ({ f: path.join(QUEUE, f), q: JSON.parse(read(path.join(QUEUE, f))) }))
-  .sort((a, b) => a.q.date.localeCompare(b.q.date));
-const due = queue.find(({ q }) => q.date <= today);
-if (!due) { console.log(`NOTHING_DUE\nLIKO ${queue.length}`); process.exit(0); }
-const { f: qFile, q } = due;
+const files = fs.readdirSync(QUEUE).filter((f) => f.endsWith('.json')).sort(); // vardas prasideda data
+// blogas.html yra tiesos šaltinis: ar šiandienos straipsnis jau įdėtas
+const doneToday = read(path.join(SITE, 'blogas.html')).includes(`<time datetime="${today}">`);
+if (process.argv.includes('--reikia')) { console.log(doneToday ? 'NEREIKIA' : 'REIKIA'); console.log(`LIKO ${files.length}`); process.exit(0); }
+if (doneToday) { console.log(`JAU_SIANDIEN\nLIKO ${files.length}`); process.exit(0); }
 
-// ── patikra: blogas straipsnis geriau nei joks ──
-for (const k of ['slug', 'date', 'cat', 'title', 'seo_title', 'desc', 'card', 'tldr', 'body', 'cover']) if (!q[k]) throw new Error(`${q.slug}: trūksta ${k}`);
-if (!/^[a-z0-9-]+$/.test(q.slug)) throw new Error(`blogas slug: ${q.slug}`);
-if (!CATS.includes(q.cat)) throw new Error(`bloga kategorija: ${q.cat}`);
+let q, qFile, broken = 0;
+for (const f of files) {
+  const full = path.join(QUEUE, f);
+  let errs;
+  try { q = JSON.parse(read(full)); errs = check(q, full); } catch (e) { errs = [`blogas JSON: ${e.message}`]; }
+  if (!errs.length) { qFile = full; break; }
+  fs.mkdirSync(BROKEN, { recursive: true });
+  fs.renameSync(full, path.join(BROKEN, f));
+  broken++;
+  console.log(`SUGEDES ${f}: ${errs.join('; ').replace(/\s+/g, ' ')}`);
+}
+if (!qFile) { console.log('TUSCIA\nLIKO 0'); process.exit(0); }
+q.date = today; // straipsnyje rodoma tikroji paskelbimo diena
+
 const outFile = path.join(SITE, 'blogas', `${q.slug}.html`);
-if (fs.existsSync(outFile)) throw new Error(`jau yra: ${outFile}`);
 
 // ── viršelis ──
 execFileSync('python', ['-I', '-X', 'utf8', path.join(HERE, 'covers.py'), '--json', qFile], { stdio: 'inherit' });
@@ -136,5 +147,6 @@ sm = sm.replace(smRe, (_, a, b) => `${a}${today}${b}  <url>\n    <loc>${url}</lo
 write(outFile, page);
 write(path.join(SITE, 'blogas.html'), index);
 write(path.join(SITE, 'sitemap.xml'), sm);
-fs.renameSync(qFile, path.join(DONE, path.basename(qFile)));
-console.log(`PUBLISHED ${q.slug}\nLIKO ${queue.length - 1}`);
+write(path.join(DONE, `${today}--${q.slug}.json`), JSON.stringify(q, null, 2));
+fs.unlinkSync(qFile);
+console.log(`PUBLISHED ${q.slug}\nLIKO ${files.length - broken - 1}`);

@@ -1,0 +1,34 @@
+{
+  "slug": "ssl-sertifikatas-kas-tai",
+  "date": "2027-01-01",
+  "cat": "Funkcijos",
+  "seo_title": "SSL sertifikatas: kas tai ir ar mokėti? | Karylo",
+  "title": "SSL sertifikatas: kas tai, ar už jį reikia mokėti ir ką daryti, jei naršyklė rašo „nesaugu“",
+  "desc": "Kas yra SSL sertifikatas, kuo nemokamas skiriasi nuo mokamo, kodėl naršyklė rodo „nesaugu“ ir kaip per kelias minutes pasitikrinti savo svetainę.",
+  "card": "Jei prie Jūsų adreso naršyklė rašo „nesaugu“, dalis žmonių toliau neskaito. Dažniausiai tai sutvarkoma nemokamai.",
+  "tldr": [
+    "SSL užšifruoja tai, ką lankytojas siunčia svetainei: formas, slaptažodžius, užsakymus.",
+    "Daugumai mažų verslų pakanka nemokamo sertifikato.",
+    "Sertifikatas nereiškia, kad įmonė sąžininga, tik kad ryšys užšifruotas.",
+    "Dažniausia bėda yra pasibaigęs sertifikatas, kurio niekas neatnaujino."
+  ],
+  "body": "<p>Atidarote savo svetainę, o prie adreso naršyklė parašo „Nesaugu“. Arba dar blogiau: visas ekranas perspėja, kad ryšys nėra privatus. Lankytojas nežino, kas nutiko, ir dažniausiai tiesiog išeina.</p>\n<p>Priežastis beveik visada ta pati: nėra SSL sertifikato, jis pasibaigęs arba blogai įdiegtas.</p>\n\n<h2>Kas tai paprastais žodžiais</h2>\n<p>Kai žmogus svetainėje užpildo formą, duomenys keliauja per internetą iki serverio. Be sertifikato jie keliauja kaip atvirukas: pakeliui juos gali perskaityti kiti. Su sertifikatu jie keliauja užklijuotame voke.</p>\n<p>Atpažinti lengva. Adresas prasideda <strong>https://</strong>, o ne http://. Raidė „s“ ir reiškia saugų, užšifruotą ryšį.</p>\n\n<h2>Ko sertifikatas nereiškia</h2>\n<p>Jis nesako, kad įmonė patikima. Sukčių svetainė irgi gali turėti sertifikatą, nes jį gauti paprasta. Taip pat jis neapsaugo nuo įsilaužimo, jei slaptažodis silpnas arba sistema metų metus neatnaujinta. SSL saugo tik kelią tarp lankytojo ir svetainės.</p>\n\n<h2>Nemokamas ar mokamas</h2>\n<p>Nemokami sertifikatai, pavyzdžiui, Let’s Encrypt, ryšį šifruoja taip pat kaip mokami. Dauguma hostingo paslaugų juos įdiegia automatiškai ir pačios atnaujina.</p>\n<p>Mokami skiriasi kitkuo: išdavėjas gali papildomai patikrinti įmonės duomenis, suteikti pagalbą ar garantiją. Bankui ar didelei įstaigai tai gali būti svarbu. Kirpyklai, statybų įmonei ar nedidelei parduotuvei paprastai užtenka nemokamo.</p>\n<p>Todėl jei sąskaitoje už svetainę matote atskirą eilutę už SSL, paklauskite, kodėl netinka nemokamas. Atsakymas gali būti pagrįstas, bet jis turi būti.</p>\n\n<h2>Kaip pasitikrinti savo svetainę</h2>\n<ol>\n<li>Atidarykite ją telefone ir kompiuteryje. Paspauskite ženkliuką kairėje nuo adreso ir perskaitykite, ką naršyklė sako apie ryšį.</li>\n<li>Įveskite adresą su http:// pradžioje. Svetainė turi pati nukreipti į https://.</li>\n<li>Pabandykite ir su www, ir be jo. Kartais sertifikatas galioja tik vienam variantui.</li>\n<li>Pasižiūrėkite galiojimo datą. Ji matoma paspaudus sertifikato informaciją.</li>\n</ol>\n\n<h2>Dažniausios bėdos</h2>\n<p><strong>Pasibaigė galiojimas.</strong> Sertifikatai galioja ribotą laiką ir turi būti atnaujinami. Jei tai daroma ranka, kažkas vieną dieną pamirš. Paprašykite hostingo įjungti automatinį atnaujinimą.</p>\n<p><strong>Dalis turinio kraunama senu adresu.</strong> Sertifikatas yra, bet nuotraukos ar šriftai puslapyje įkelti per http://. Naršyklė tada gali rodyti įspėjimą arba tų failų visai neparodyti. Reikia pakeisti senas nuorodas.</p>\n<p><strong>Pakeistas hostingas ar domenas.</strong> Persikėlus sertifikatą reikia išduoti iš naujo. Jei planuojate kraustytis, įtraukite tai į sąrašą. Mūsų <a href=\"/svetaines-perkelimas\">svetainės perkėlimo</a> puslapyje aprašyta, kas dar tikrinama.</p>\n\n<h2>Ką daryti, jei įspėjimas atsirado šiandien</h2>\n<p>Pirmiausia pažiūrėkite galiojimo datą. Jei ji praėjusi, prisijunkite prie hostingo valdymo skydelio ir ieškokite SSL skilties, ten dažnai yra atnaujinimo mygtukas. Jei prisijungimo neturite, parašykite tam, kas kūrė svetainę, ir hostingo pagalbai vienu metu. Laiške nurodykite adresą, kada pastebėjote ir pridėkite ekrano nuotrauką. Kol sutvarkys, klientams duokite telefoną ar Facebook puslapį, o ne nuorodą į svetainę su įspėjimu.</p>\n<p>Įspėjimas tik viename kompiuteryje? Patikrinkite jame datą ir laiką. Neteisingas laikrodis sukelia tą patį vaizdą.</p>\n\n<h2>Ar tai svarbu Google</h2>\n<p>Google yra sakiusi, kad saugus ryšys yra vienas iš vertinimo signalų, bet nedidelis. Vien sertifikatas į viršų nepakels. Didesnė nauda yra ta, kad žmogus nepabėga pamatęs įspėjimą. Jei svetainės Google visai nerandate, priežasčių ieškokite <a href=\"/blogas/svetaine-nerodoma-google\">kitur</a>.</p>\n\n<h2>Kas turėtų tuo rūpintis</h2>\n<p>Turi būti vienas žmogus, kuris atsako už domeną, hostingą ir sertifikatą. Kas tai Jūsų atveju? Jei nežinote, išsiaiškinkite šiandien, kol viskas veikia. Į mūsų <a href=\"/svetainiu-prieziura\">priežiūrą</a> sertifikatas įeina, bet ir be jos galite susitvarkyti patys: dažniausiai užtenka vieno laiško hostingo pagalbai.</p>",
+  "related": [
+    "svetaines-prieziura-kiek-kainuoja",
+    "domenas-ir-verslo-el-pastas",
+    "svetaine-nerodoma-google",
+    "pozymiai-kad-svetaine-pasenusi"
+  ],
+  "cover": {
+    "pal": "lilac",
+    "eyebrow": "Svetainės sauga",
+    "ttl": "SSL sertifikatas",
+    "items": [
+      "Adresas su https",
+      "Galiojimo data",
+      "Automatinis atnaujinimas",
+      "Veikia su www ir be jo"
+    ],
+    "tag": "Dažniausiai pakanka nemokamo"
+  }
+}

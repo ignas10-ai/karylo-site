@@ -1,0 +1,57 @@
+# Blogo eilės pildymas (2026-12-27). Debesies Claude parašo straipsnius į claude/* šaką, o čia į main patenka
+# TIK nauji _build/blog/eile/*.json, praėję check.mjs. Jokie kiti tos šakos pakeitimai neperkeliami.
+name: Blogo eilės pildymas
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['_build/blog/eile/*.json']
+permissions:
+  contents: write
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Patikrinti ir perkelti
+        id: in
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "karylo-blogas"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin "refs/heads/$BRANCH"
+          src=$(git rev-parse FETCH_HEAD)
+          : > /tmp/ok; : > /tmp/bad
+          git diff --name-only --diff-filter=A "main...$src" | grep -E '^_build/blog/eile/[a-z0-9-]+\.json$' > /tmp/files || true
+          while read -r f; do
+            [ -e "$f" ] && continue
+            git show "$src:$f" > "$f"
+            if node _build/blog/check.mjs "$f" > /tmp/c 2>&1; then
+              git add "$f"; node -p 'JSON.parse(fs.readFileSync(process.argv[1],"utf8")).title' "$f" >> /tmp/ok
+            else
+              cat /tmp/c; grep -v '^Patikrinta' /tmp/c | cut -c1-200 >> /tmp/bad; rm -f "$f"
+            fi
+          done < /tmp/files
+          if ! git diff --cached --quiet; then
+            git commit -m "Blogo eilė: +$(wc -l < /tmp/ok) straipsniai"
+            for i in 1 2 3 4 x; do [ $i = x ] && exit 1; git push origin HEAD:main && break; sleep 5; git pull --rebase origin main; done
+          fi
+      - name: Telegram
+        if: always()
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATUS: ${{ job.status }}
+        run: |
+          [ -z "$TG_TOKEN" ] && exit 0
+          touch /tmp/ok /tmp/bad
+          n=$(find _build/blog/eile -maxdepth 1 -name '*.json' | wc -l)
+          msg=""
+          [ "$STATUS" != success ] && msg="❌ Blogo eilės pildymas nepavyko"$'\n'
+          [ -s /tmp/ok ] && msg="$msg✍️ Parašyti nauji karylo.lt straipsniai (eilėje $n):"$'\n'"$(sed 's/^/• /' /tmp/ok)"$'\n'"Jei kurio nenori, parašyk Claude."$'\n'
+          [ -s /tmp/bad ] && msg="$msg🗂 Nepraėjo patikros:"$'\n'"$(head -c 1200 /tmp/bad)"
+          [ -z "$msg" ] || curl -s -X POST "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$msg" > /dev/null || true

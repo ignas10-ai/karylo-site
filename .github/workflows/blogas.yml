@@ -1,46 +1,79 @@
-# Kasdienis karylo.lt blogo straipsnis (2026-12-06). Kompiuteris nereikalingas.
-# eile/*.json (data <= šiandien) -> publish.mjs -> commit/push -> Vercel deploy -> patikra -> Telegram.
+# Kasdienis karylo.lt blogo straipsnis. Kompiuteris nereikalingas.
+# Per dieną 5 bandymai, bet paskelbiamas tik vienas straipsnis: jei jau yra, kiti bandymai iškart baigiasi.
+# eile/*.json -> publish.mjs -> commit/push -> Vercel deploy -> patikra -> Telegram. Eilę pildo pildymas.yml.
 name: Blogas kasdien
 on:
-  schedule:
-    - cron: '0 6 * * *'   # 08:00 LT žiemą (09:00 vasarą). GitHub gali vėluoti iki ~30 min.
+  schedule: # UTC. GitHub kartais vėluoja kelias valandas arba praleidžia, todėl bandymų keli.
+    - cron: '23 4 * * *'
+    - cron: '23 6 * * *'
+    - cron: '23 8 * * *'
+    - cron: '23 11 * * *'
+    - cron: '23 15 * * *'
   workflow_dispatch: {}
 permissions:
   contents: write
 concurrency: blogas
+env:
+  INDEXNOW_KEY: f33489b88b2256c52d529d85485deed1
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 50 }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - name: Ar šiandien dar reikia?
+        id: need
+        run: |
+          out=$(node _build/blog/publish.mjs --reikia); echo "$out"
+          echo "left=$(echo "$out" | sed -n 's/^LIKO //p')" >> "$GITHUB_OUTPUT"
+          echo "$out" | grep -qx REIKIA && echo "go=1" >> "$GITHUB_OUTPUT" || true
       - uses: actions/setup-python@v5
+        if: steps.need.outputs.go == '1' && steps.need.outputs.left != '0'
         with: { python-version: '3.12' }
       - name: Viršelių įrankiai
-        run: pip install pillow playwright && python -m playwright install --with-deps chromium
+        if: steps.need.outputs.go == '1' && steps.need.outputs.left != '0'
+        run: |
+          for i in 1 2 3; do
+            pip install pillow playwright && python -m playwright install --with-deps chromium && exit 0
+            sleep 20
+          done
+          exit 1
       - name: Publikuoti
         id: pub
+        if: steps.need.outputs.go == '1'
         run: |
-          out=$(node _build/blog/publish.mjs)
-          echo "$out"
-          echo "slug=$(echo "$out" | sed -n 's/^PUBLISHED //p')" >> "$GITHUB_OUTPUT"
-          echo "left=$(echo "$out" | sed -n 's/^LIKO //p')" >> "$GITHUB_OUTPUT"
+          set -o pipefail
+          node _build/blog/publish.mjs | tee /tmp/out.txt
+          echo "slug=$(sed -n 's/^PUBLISHED //p' /tmp/out.txt)" >> "$GITHUB_OUTPUT"
+          echo "left=$(sed -n 's/^LIKO //p' /tmp/out.txt)" >> "$GITHUB_OUTPUT"
+          echo "bad=$(grep '^SUGEDES' /tmp/out.txt | cut -c1-300 | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
       - name: Commit + push (Vercel deploy'ina pats)
-        if: steps.pub.outputs.slug != ''
+        if: steps.pub.outputs.slug != '' || steps.pub.outputs.bad != ''
+        env:
+          SLUG: ${{ steps.pub.outputs.slug }}
         run: |
           git config user.name "karylo-blogas"
           git config user.email "actions@users.noreply.github.com"
-          git add -A
-          git commit -m "Blogas: ${{ steps.pub.outputs.slug }}"
-          git push
+          git add -A blogas blogas.html sitemap.xml _build/blog/eile
+          git commit -m "Blogas: ${SLUG:-sugedęs straipsnis atidėtas}"
+          for i in 1 2 3 4; do git push && exit 0; sleep 5; git pull --rebase; done
+          exit 1
       - name: Patikra gyvai
         if: steps.pub.outputs.slug != ''
+        env:
+          SLUG: ${{ steps.pub.outputs.slug }}
         run: |
-          url="https://karylo.lt/blogas/${{ steps.pub.outputs.slug }}"
+          url="https://karylo.lt/blogas/$SLUG"
           for i in $(seq 1 40); do
-            [ "$(curl -s -o /dev/null -w '%{http_code}' "$url")" = 200 ] && echo "OK $url" && exit 0
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' "$url")" = 200 ]; then
+              echo "OK $url"
+              # Bing ir kitoms paieškoms; Google naują puslapį randa per sitemap
+              curl -s -o /dev/null -w 'IndexNow %{http_code}\n' "https://api.indexnow.org/indexnow?url=$url&key=$INDEXNOW_KEY" || true
+              exit 0
+            fi
             sleep 15
           done
           echo "Neatsirado per 10 min: $url"; exit 1
@@ -51,13 +84,23 @@ jobs:
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           SLUG: ${{ steps.pub.outputs.slug }}
           LEFT: ${{ steps.pub.outputs.left }}
+          BAD: ${{ steps.pub.outputs.bad }}
           STATUS: ${{ job.status }}
+          LAST: ${{ github.event.schedule == '23 15 * * *' || github.event_name == 'workflow_dispatch' }}
+          RUN: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           [ -z "$TG_TOKEN" ] && { echo "Telegram secrets nenustatyti"; exit 0; }
-          if [ "$STATUS" != success ]; then msg="❌ Blogo publikavimas nepavyko: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          elif [ -n "$SLUG" ]; then msg="✅ Naujas straipsnis gyvai: https://karylo.lt/blogas/$SLUG
-          Eilėje liko: $LEFT"
-          else msg=""; fi
-          if [ -n "$LEFT" ] && [ "$LEFT" -lt 3 ]; then msg="$msg
-          ✍️ Blogo eilėje liko $LEFT. Parašyk Claude: „parašyk blogų partiją“."; fi
-          [ -n "$msg" ] && curl -s -X POST "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$msg" > /dev/null || true
+          msg=""
+          add() { msg="$msg$1"$'\n'; }
+          if [ "$STATUS" != success ]; then
+            # ankstesnis nepavykęs bandymas dar bus pakartotas, todėl pranešam tik po paskutinio
+            [ "$LAST" = true ] && add "❌ karylo.lt blogas šiandien nepasikėlė: $RUN"
+          elif [ -n "$SLUG" ]; then
+            add "✅ Naujas straipsnis gyvai: https://karylo.lt/blogas/$SLUG"
+            add "Eilėje liko: $LEFT"
+            [ "$LEFT" -lt 5 ] && add "⚠️ Eilė senka, automatinis papildymas neveikia. Parašyk Claude: „patikrink blogo pildymą“."
+          elif [ "$LEFT" = 0 ] && [ "$LAST" = true ]; then
+            add "❌ karylo.lt blogo eilė tuščia, šiandien straipsnio nėra. Parašyk Claude: „patikrink blogo pildymą“."
+          fi
+          [ -n "$BAD" ] && add "🗂 Atidėtas netvarkingas straipsnis (kiti keliami toliau): $BAD"
+          [ -z "$msg" ] || curl -s -X POST "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$msg" > /dev/null || true
