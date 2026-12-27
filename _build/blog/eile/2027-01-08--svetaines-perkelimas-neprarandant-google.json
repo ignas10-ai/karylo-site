@@ -1,0 +1,34 @@
+{
+  "slug": "svetaines-perkelimas-neprarandant-google",
+  "date": "2027-01-08",
+  "cat": "Google matomumas",
+  "seo_title": "Svetainės perkėlimas neprarandant Google pozicijų | Karylo",
+  "title": "Svetainės perkėlimas neprarandant Google: ką padaryti prieš ir po",
+  "desc": "Kaip perkelti svetainę ir neprarasti lankytojų iš Google: senų adresų sąrašas, 301 nukreipimai, tekstų išsaugojimas ir patikra po paleidimo.",
+  "card": "Nauja svetainė graži, o skambučių sumažėjo. Dažna priežastis: seni adresai niekur nebeveda. Sąrašas, kaip to išvengti.",
+  "tldr": [
+    "Prieš darbus susirašykite visus senus puslapių adresus.",
+    "Kiekvienam senam adresui nustatykite nuolatinį nukreipimą į atitinkamą naują puslapį.",
+    "Neišmeskite tekstų ir puslapių, per kuriuos žmonės Jus randa.",
+    "Po paleidimo kelias savaites stebėkite Search Console."
+  ],
+  "body": "<p>Pasikeitėte svetainę, ji atrodo gerokai geriau, o po mėnesio užklausų mažiau. Dažniausiai kaltas ne naujas dizainas, o tai, kad Google žinojo senus adresus, kurie dabar rodo klaidą. Šito galima išvengti, jei pasiruošiate prieš paleidimą.</p>\n\n<h2>Ar Jums tai aktualu</h2>\n<p>Jei sena svetainė yra vienas puslapis, kurį žmonės randa tik įvedę Jūsų pavadinimą, rizika maža. Jei turite paslaugų puslapius, straipsnius ar prekes, kuriuos Google rodo pagal paiešką, skaitykite toliau.</p>\n\n<h2>Prieš perkeliant: susirašykite, ką turite</h2>\n<ol>\n<li><strong>Visi adresai.</strong> Surinkite juos iš svetainės žemėlapio (dažnai jis yra adresu /sitemap.xml), iš meniu ir iš Google Search Console.</li>\n<li><strong>Kurie atneša lankytojus.</strong> Search Console rodo, į kuriuos puslapius žmonės ateina ir ką prieš tai įrašo. Šiuos puslapius saugokite labiausiai.</li>\n<li><strong>Tekstai ir antraštės.</strong> Išsisaugokite kiekvieno svarbaus puslapio tekstą, pavadinimą ir aprašymą.</li>\n<li><strong>Atsarginė kopija.</strong> Nukopijuokite visą seną svetainę, kad būtų kur grįžti.</li>\n</ol>\n<p>Jei Search Console dar neturite, prijunkite dabar, kol sena svetainė veikia.</p>\n\n<h3>Pavyzdys, kaip atrodo lentelė</h3>\n<p>Adresai čia išgalvoti, tik principui parodyti. Senas puslapis /paslaugos/stogu-dengimas keičiamas į /stogu-dengimas. Senas /kontaktai.php keičiamas į /kontaktai. Seną naujieną apie pasibaigusią akciją galima nukreipti į paslaugų puslapį, jei ji buvo apie tą paslaugą. Jei puslapis nieko nevertas ir jo niekas nelankė, leiskite jam tiesiog dingti.</p>\n<p>Nepamirškite ir failų: kainoraščio PDF ar nuotraukų, į kurias kas nors rodo nuorodą, adresai irgi keičiasi.</p>\n\n<h2>Nukreipimai</h2>\n<p>Nuolatinis nukreipimas (vadinamas 301) pasako naršyklei ir Google, kad puslapis persikėlė. Lankytojas, paspaudęs seną nuorodą, atsiduria naujame adrese.</p>\n<p>Pasidarykite lentelę su dviem stulpeliais: senas adresas ir naujas. Kiekvieną seną puslapį nukreipkite į artimiausią pagal turinį. Visko nesiųskite į titulinį puslapį: žmogus ieškojo konkrečios paslaugos ir jos neradęs išeis, o Google tokį nukreipimą gali laikyti tiesiog dingusiu puslapiu.</p>\n<p>Jei galite, adresus palikite tokius pačius. Geriausias nukreipimas yra tas, kurio nereikia.</p>\n\n<h2>Turinys</h2>\n<p>Kuriant naują svetainę dažnai norisi viską sutrumpinti. Atsargiai: jei puslapis, kurį žmonės rasdavo pagal konkrečią paslaugą, virsta viena eilute sąraše, Google nebeturi ko rodyti. Tekstą galima atnaujinti ir sutvarkyti, bet esmę palikite.</p>\n\n<h2>Paleidimo dieną</h2>\n<ul>\n<li>Atidarykite kelis senus adresus ir patikrinkite, ar jie veda ten, kur turi.</li>\n<li>Įsitikinkite, kad naujoje svetainėje neliko nustatymo, draudžiančio ją indeksuoti. Kuriant jis dažnai įjungiamas tyčia.</li>\n<li>Patikrinkite, ar veikia saugus ryšys ir kontaktų forma.</li>\n<li>Pateikite naują svetainės žemėlapį Search Console.</li>\n<li>Jei keičiasi domenas, ten pat pasinaudokite adreso keitimo įrankiu.</li>\n</ul>\n\n<h2>Už svetainės ribų</h2>\n<p>Jei pasikeitė adresas, atnaujinkite jį ten, kur jį įrašėte patys: Google verslo profilyje, socialiniuose tinkluose, el. laiško paraše, kataloguose, reklamos nustatymuose ir ant spausdintos medžiagos, kai ją užsakysite iš naujo. Įsitikinkite, kad statistikos įrankis įdiegtas ir naujoje svetainėje, kitaip neturėsite su kuo palyginti lankytojų skaičiaus.</p>\n<p>Todėl prieš paleidimą užsirašykite, kiek lankytojų ir užklausų gaunate per įprastą mėnesį. Be šio skaičiaus po mėnesio liks tik jausmas, kad „kažkaip tyliau“.</p>\n\n<h2>Po paleidimo</h2>\n<p>Kelias savaites bent kartą per savaitę pažiūrėkite, ar Search Console nerodo nerastų puslapių. Radę praleistą adresą, pridėkite nukreipimą. Nedidelis svyravimas iškart po perkėlimo yra įprastas. Jei kritimas didelis ir nesibaigia, ieškokite klaidos, o ne laukite.</p>\n<p>Nukreipimų neišjunkite po kelių mėnesių. Senos nuorodos gyvena kataloguose, socialiniuose tinkluose ir žmonių žymėse daug ilgiau.</p>\n\n<h2>Geriausias laikas</h2>\n<p>Neperkelkite svetainės prieš pat savo sezoną. Jei per gruodį uždirbate didelę metų dalį, naują svetainę paleiskite rudens pradžioje arba po švenčių. Tada turėsite laiko pastebėti klaidas ir jas ištaisyti, kol tai dar nebrangu. Paleidimą planuokite savaitės pradžioje, kad Jūs ir kūrėjas būtumėte pasiekiami kelias dienas iš eilės.</p>\n\n<h2>Ką paklausti kūrėjo</h2>\n<p>Prieš užsakydami paklauskite: ar padarysite nukreipimus, kas surinks senus adresus, ar perkelsite tekstus ir kas patikrins po paleidimo. Jei atsakymas „Google pats susitvarkys“, ieškokite kito. Kaip perkėlimą darau aš, rasite puslapyje <a href=\"/svetaines-perkelimas\">svetainės perkėlimas</a>. O jei po perkėlimo svetainės Google neberodo, pradėkite nuo <a href=\"/blogas/svetaine-nerodoma-google\">šios patikros</a>.</p>",
+  "related": [
+    "svetaine-nerodoma-google",
+    "pozymiai-kad-svetaine-pasenusi",
+    "domenas-ir-verslo-el-pastas"
+  ],
+  "cover": {
+    "pal": "sage",
+    "eyebrow": "Perkėlimas",
+    "ttl": "Seni adresai veda toliau",
+    "items": [
+      "Adresų sąrašas",
+      "301 nukreipimai",
+      "Išsaugoti tekstai",
+      "Svetainės žemėlapis",
+      "Patikra po paleidimo"
+    ],
+    "tag": "Sąrašą darykite prieš, ne po"
+  }
+}

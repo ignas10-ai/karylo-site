@@ -1,0 +1,34 @@
+{
+  "slug": "slapuku-politika",
+  "date": "2027-01-09",
+  "cat": "Funkcijos",
+  "seo_title": "Slapukų politika: ar svetainei reikia slapukų lango | Karylo",
+  "title": "Slapukų politika: kada svetainei reikia slapukų lango ir ką jame rašyti",
+  "desc": "Kada svetainei reikia slapukų sutikimo lango, kurie slapukai leidžiami be jo, ką rašyti slapukų politikoje ir kaip patikrinti, ar langas veikia.",
+  "card": "Ne kiekvienai svetainei reikia iššokančio lango. Bet jei reikia, jis turi iš tikrųjų stabdyti slapukus, o ne vien puošti ekraną.",
+  "tldr": [
+    "Būtiniems slapukams, be kurių svetainė neveikia, sutikimo paprastai nereikia.",
+    "Statistikos ir reklamos slapukai turi laukti, kol lankytojas sutiks.",
+    "Atsisakyti turi būti taip pat lengva kaip sutikti.",
+    "Jei slapukų, kuriems reikia sutikimo, nenaudojate, lango gali ir nereikėti."
+  ],
+  "body": "<p>Beveik kiekvienoje svetainėje pasitinka langas „mes naudojame slapukus“, todėl daug kas įsidiegia tokį pat ir ramiai gyvena. Dalis tų langų nieko nedaro: slapukai įrašomi dar prieš žmogui ką nors paspaudžiant. Toks langas trukdo lankytojui ir neapsaugo savininko.</p>\n<p>Slapukas yra mažas failas, kurį svetainė įrašo į lankytojo naršyklę, kad ką nors prisimintų. Žemiau aprašau bendrą tvarką. Tai ne teisinė konsultacija: asmens duomenų ir slapukų klausimais Lietuvoje informaciją skelbia Valstybinė duomenų apsaugos inspekcija.</p>\n\n<h2>Kokie būna slapukai</h2>\n<ul>\n<li><strong>Būtinieji.</strong> Prisimena krepšelį, prisijungimą, pasirinktą kalbą ar patį atsakymą apie slapukus. Be jų neveikia tai, ko lankytojas prašo.</li>\n<li><strong>Statistikos.</strong> Skaičiuoja lankytojus ir jų kelią, pavyzdžiui, Google Analytics.</li>\n<li><strong>Reklamos.</strong> Padeda rodyti reklamą ir matuoti, ar po jos pirko, pavyzdžiui, Meta pikselis.</li>\n<li><strong>Svetimo turinio.</strong> Įterpti vaizdo įrašai, žemėlapiai ar pokalbių langeliai gali įrašyti savo slapukus.</li>\n</ul>\n\n<h2>Kada lango reikia</h2>\n<p>Jei naudojate bent vieną nebūtiną slapuką, reikia išankstinio sutikimo. Jei svetainė tik parodo informaciją, neturi statistikos, reklamos kodų ir įterptų svetimų dalykų, sutikimo lango gali nereikėti. Trumpas paaiškinimas privatumo puslapyje vis tiek naudingas.</p>\n<p>Todėl pirmas klausimas yra ne „kokį langą įdėti“, o „ar man tų slapukų reikia“. Jeigu statistikos niekada nežiūrite ir reklamos neperkate, paprasčiausia kodus išimti.</p>\n\n<h2>Kaip pasitikrinti savo svetainę</h2>\n<ol>\n<li>Atsidarykite svetainę privačiame naršyklės lange.</li>\n<li>Nieko nespausdami atverkite kūrėjo įrankius (dažnai klavišas F12) ir raskite slapukų sąrašą.</li>\n<li>Jei ten jau yra statistikos ar reklamos slapukų, langas jų nestabdo.</li>\n<li>Paspauskite „atmesti“, pereikite per kelis puslapius ir patikrinkite dar kartą.</li>\n</ol>\n\n<h2>Koks turi būti langas</h2>\n<ul>\n<li>Mygtukai sutikti ir atmesti matomi iš karto ir vienodai lengvai paspaudžiami.</li>\n<li>Varnelės prie nebūtinų slapukų iš anksto nepažymėtos.</li>\n<li>Tolesnis naršymas nelaikomas sutikimu.</li>\n<li>Apsigalvoti galima vėliau, pavyzdžiui, per nuorodą svetainės apačioje.</li>\n<li>Tekstas trumpas ir suprantamas.</li>\n</ul>\n<p>Lange pakanka kelių sakinių: kas renkama, kam ir kur paskaityti daugiau. Pavyzdžiui: „Būtinus slapukus naudojame, kad veiktų krepšelis. Statistikos slapukus įrašysime tik Jums sutikus.“</p>\n\n<h2>Dažniausios klaidos</h2>\n<ul>\n<li><strong>Tik mygtukas „Supratau“.</strong> Pasirinkimo nėra, todėl tai nėra sutikimas.</li>\n<li><strong>Atmetimas paslėptas.</strong> Sutikti galima vienu paspaudimu, o norint atsisakyti reikia ieškoti nustatymuose.</li>\n<li><strong>Kodai įdėti dviejose vietose.</strong> Langas sustabdo vieną, o kitas, likęs temoje ar įskiepyje, veikia toliau.</li>\n<li><strong>Vaizdo įrašas ar žemėlapis pamirštas.</strong> Jį galima rodyti tik po paspaudimo arba pakeisti paveikslėliu su nuoroda.</li>\n</ul>\n<h2>Parduotuvėms ir reklamai</h2>\n<p>Parduotuvėje krepšelis ir apmokėjimas turi veikti ir tada, kai lankytojas viską atmeta. Išbandykite tai iki galo. Jei perkate reklamą, atminkite, kad atmetusių lankytojų veiksmų ataskaitose matysite mažiau arba visai nematysite. Tai normalu, ir dėl to neverta slapukų įrašyti anksčiau.</p>\n\n<h2>Ką rašyti slapukų politikoje</h2>\n<p>Surašykite kiekvieną slapuką ar bent jų grupę: pavadinimas, kas įrašo, kam reikalingas, kiek laiko galioja. Paaiškinkite, kaip pakeisti pasirinkimą ir ištrinti slapukus naršyklėje. Nurodykite, kas atsakingas už svetainę ir kaip su juo susisiekti.</p>\n<p>Nekopijuokite politikos iš kitos svetainės. Joje bus svetimi įrankiai, o Jūsiškių nebus. Įdėję naują įskiepį ar reklamos kodą, sąrašą atnaujinkite.</p>\n\n<h2>Kiek dažnai tikrinti</h2>\n<p>Užtenka kelių minučių po kiekvieno didesnio pakeitimo: atnaujinimo, naujo įskiepio, reklamos kampanijos pradžios. Kiti žmonės, pavyzdžiui, reklamos specialistas, gali įdėti kodą ir nepagalvoti apie sutikimą. Susitarkite, kad apie kiekvieną naują kodą Jums praneštų, o jį įjungtų tik per sutikimų įrankį.</p>\n<p>Dar viena smulkmena: paklauskite, ar įrankis išsaugo, kada ir ką lankytojas pasirinko. Jei kiltų klausimų, turėsite ką parodyti.</p>\n\n<h2>Ką daryti dabar</h2>\n<p>Atlikite patikrą privačiame lange. Jei slapukai įrašomi be sutikimo, parodykite tai žmogui, kuris prižiūri svetainę: paprastai tai sutvarkoma sutikimų įrankiu, kuris kodus įjungia tik po paspaudimo. Jei svetainę dar tik planuojate, aptarkite tai iš anksto. Galite <a href=\"/kontaktai\">parašyti man</a>, o kas dar rūpi prieš kūrimą, rasite <a href=\"/blogas/ka-paruosti-pries-svetaines-kurima\">pasiruošimo sąraše</a>.</p>",
+  "related": [
+    "ka-paruosti-pries-svetaines-kurima",
+    "registracijos-forma-svetaineje",
+    "svetaines-prieziura-kiek-kainuoja"
+  ],
+  "cover": {
+    "pal": "peach",
+    "eyebrow": "Slapukai",
+    "ttl": "Langas, kuris veikia",
+    "items": [
+      "Būtinieji be sutikimo",
+      "Statistika tik sutikus",
+      "Atmesti taip pat lengva",
+      "Jokių varnelių iš anksto",
+      "Patikra privačiame lange"
+    ],
+    "tag": "Pirma nuspręskite, ar jų reikia"
+  }
+}
