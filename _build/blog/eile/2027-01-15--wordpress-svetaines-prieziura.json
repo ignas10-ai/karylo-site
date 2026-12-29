@@ -1,0 +1,34 @@
+{
+  "slug": "wordpress-svetaines-prieziura",
+  "date": "2027-01-15",
+  "cat": "Platformos",
+  "seo_title": "WordPress svetainės priežiūra: ką daryti kas mėnesį | Karylo",
+  "title": "WordPress svetainės priežiūra: atnaujinimai, kopijos ir įskiepiai",
+  "desc": "Ką WordPress svetainėje reikia daryti reguliariai, kaip saugiai atnaujinti įskiepius, kur laikyti kopijas ir kada priežiūrą verta atiduoti kitam.",
+  "card": "WordPress nesugenda pati. Dažniausiai sugenda, kai metus niekas nieko neatnaujina, o paskui atnaujina viską iškart.",
+  "tldr": [
+    "Atnaujinkite reguliariai ir po truputį, ne kartą per metus viską iškart.",
+    "Prieš kiekvieną atnaujinimą pasidarykite kopiją ir žinokite, kaip ją atkurti.",
+    "Kuo mažiau įskiepių, tuo mažiau rūpesčių.",
+    "Po atnaujinimo išbandykite formą ir apmokėjimą."
+  ],
+  "body": "<p>Prisijungiate prie savo WordPress ir matote raudoną skaičių: laukia 23 atnaujinimai. Spausti baisu, nespausti irgi baisu. Abu jausmai pagrįsti. Štai tvarka, su kuria tas skaičius nebegąsdina.</p>\n\n<h2>Kodėl WordPress reikia priežiūros</h2>\n<p>WordPress sudaro trys dalys: pati sistema, dizaino tema ir įskiepiai, tai yra papildomos funkcijos, kurias kuria skirtingi žmonės. Kiekviena dalis keičiasi savo greičiu. Atnaujinimuose taisomos ir saugumo spragos, todėl sena versija ilgainiui tampa lengvesniu taikiniu.</p>\n<p>Kita pusė ta, kad atnaujintas įskiepis gali nesutarti su sena tema. Todėl tvarka svarbiau už greitį.</p>\n\n<h2>Saugi atnaujinimo eiga</h2>\n<ol>\n<li><strong>Kopija.</strong> Pasidarykite visos svetainės ir duomenų bazės kopiją. Laikykite ją ne tame pačiame serveryje.</li>\n<li><strong>Po vieną.</strong> Atnaujinkite įskiepius po vieną ar mažomis grupėmis. Jei kas nors sugrius, žinosite, kuris kaltas.</li>\n<li><strong>Patikra.</strong> Atidarykite pradžios puslapį, vieną paslaugų puslapį ir formą. Išsiųskite bandomąją užklausą.</li>\n<li><strong>Tema ir sistema.</strong> Jas atnaujinkite po įskiepių, vėl pasitikrindami.</li>\n<li><strong>Užrašas.</strong> Pasižymėkite datą ir ką keitėte. Po mėnesio tai sutaupys daug spėliojimo.</li>\n</ol>\n<p>Neatnaujinkite penktadienio vakarą ar prieš atostogas. Jei turite parduotuvę, rinkitės valandą, kai užsakymų mažiausiai.</p>\n\n<h2>Ką daryti ir kaip dažnai</h2>\n<h3>Kas savaitę</h3>\n<ul>\n<li>Pažiūrėti, ar svetainė atsidaro ir ar ateina užklausos.</li>\n<li>Peržiūrėti, ar nėra skubių saugumo atnaujinimų.</li>\n</ul>\n<h3>Kas mėnesį</h3>\n<ul>\n<li>Atnaujinti įskiepius, temą ir sistemą pagal eigą viršuje.</li>\n<li>Įsitikinti, kad automatinė kopija tikrai atsirado, o ne tik „turėtų būti“.</li>\n<li>Ištrinti šlamšto komentarus ir nereikalingus naudotojus.</li>\n</ul>\n<h3>Kartą per pusmetį</h3>\n<ul>\n<li>Peržiūrėti įskiepių sąrašą ir išimti nenaudojamus.</li>\n<li>Patikrinti, ar kas nors neliko su administratoriaus teisėmis, nors jau nebedirba.</li>\n<li>Išbandyti, ar kopiją iš tikrųjų galima atkurti.</li>\n</ul>\n\n<h2>Įskiepiai: mažiau yra geriau</h2>\n<p>Prieš diegdami naują, pasižiūrėkite, kada jis paskutinį kartą atnaujintas ir ar tinka Jūsų WordPress versijai. Jei kūrėjas jį apleido prieš dvejus metus, ieškokite kito. Išjungtas įskiepis vis dar guli serveryje, todėl nereikalingą geriau ištrinti, o ne tik išjungti.</p>\n<p>Niekada nediekite „nemokamų“ mokamų įskiepių versijų iš atsitiktinių puslapių. Jose dažnai būna paslėpto kodo.</p>\n\n<h2>Prisijungimai</h2>\n<p>Kiekvienam žmogui sukurkite atskirą paskyrą ir duokite tik tiek teisių, kiek reikia. Straipsnius rašančiam žmogui administratoriaus teisių nereikia. Naudokite ilgą slaptažodį, kurio niekur kitur neturite, ir įjunkite dviejų žingsnių prisijungimą.</p>\n\n<h2>Jei po atnaujinimo svetainė sugriuvo</h2>\n<p>Nepanikuokite ir nespauskite visko iš eilės. Pirma išjunkite įskiepį, kurį ką tik atnaujinote. Jei prisijungti nebegalite, talpinimo paslaugos valdymo skydelyje pervadinkite to įskiepio aplanką, ir WordPress jį išjungs pats. Nepadėjo, atkurkite kopiją. Tam ją ir darėte. Tik po to aiškinkitės priežastį: parašykite įskiepio kūrėjui arba palaukite kitos versijos.</p>\n\n<h2>Daryti patiems ar atiduoti</h2>\n<p>Patys susitvarkysite, jei svetainė nedidelė, įskiepių keliolika, ir kartą per mėnesį galite tam skirti valandą. Verta atiduoti, jei per svetainę ateina didelė dalis pajamų, jei turite el. parduotuvę arba jei tas raudonas skaičius jau pusę metų tik auga.</p>\n<p>Klauskite konkrečiai: kaip dažnai atnaujinate, kur laikote kopijas, per kiek laiko atkursite svetainę ir ar atsiųsite, kas padaryta. Kas paprastai įeina į kainą, aprašiau straipsnyje <a href=\"/blogas/svetaines-prieziura-kiek-kainuoja\">apie svetainės priežiūros kainą</a>. Mano <a href=\"/svetainiu-prieziura\">priežiūra</a> kainuoja 25 € per mėnesį ir yra neprivaloma.</p>\n\n<h2>Kada WordPress Jums per daug</h2>\n<p>Jei svetainėje yra penki puslapiai, kuriuos keičiate kartą per metus, visa ši priežiūra skirta sistemai, kurios beveik nenaudojate. Paprastesnei svetainei be įskiepių atnaujinimų beveik nereikia. Prieš perdarydami susirašykite, ką realiai redaguojate patys, ir pagal tai spręskite.</p>",
+  "related": [
+    "svetaines-prieziura-kiek-kainuoja",
+    "wix-wordpress-ar-uzsakyta-svetaine",
+    "pozymiai-kad-svetaine-pasenusi"
+  ],
+  "cover": {
+    "pal": "lilac",
+    "eyebrow": "WordPress",
+    "ttl": "Priežiūra be baimės",
+    "items": [
+      "Kopija prieš viską",
+      "Atnaujinti po vieną",
+      "Mažiau įskiepių",
+      "Bandomoji užklausa",
+      "Atskiros paskyros"
+    ],
+    "tag": "Kas mėnesį, ne kas metus"
+  }
+}

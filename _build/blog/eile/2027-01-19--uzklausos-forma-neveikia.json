@@ -1,0 +1,34 @@
+{
+  "slug": "uzklausos-forma-neveikia",
+  "date": "2027-01-19",
+  "cat": "Funkcijos",
+  "seo_title": "Neveikia užklausos forma: kodėl laiškai nepasiekia | Karylo",
+  "title": "Užklausos forma neveikia: kodėl laiškai nepasiekia ir kaip tai patikrinti",
+  "desc": "Svetainės forma sako „ačiū“, o laiško nėra. Kaip per dešimt minučių patikrinti, kur dingsta užklausos, ir ką pakeisti, kad tai nepasikartotų.",
+  "card": "Forma sugenda tyliai: lankytojas mato padėką, o Jūs nematote nieko. Patikrinkite savo šiandien.",
+  "tldr": [
+    "Kartą per mėnesį parašykite sau per savo formą.",
+    "Pirma pažiūrėkite į šlamšto aplanką, tada tikrinkite gavėjo adresą.",
+    "Užklausos turi būti išsaugomos ir kitur, ne tik siunčiamos laišku.",
+    "Šalia formos visada palikite telefono numerį."
+  ],
+  "body": "<p>Blogiausia formos klaida yra ta, kurios nesimato. Žmogus parašo, paspaudžia „Siųsti“, pamato „Ačiū, susisieksime“ ir laukia. Jūs irgi laukiate, tik užklausų. Po kelių mėnesių kas nors paskambina ir sako: „Rašiau Jums dukart.“</p>\n\n<h2>Patikra per dešimt minučių</h2>\n<ol>\n<li>Atidarykite savo svetainę telefone, ne savo kompiuteryje, kuriame esate prisijungę.</li>\n<li>Užpildykite formą kaip klientas. Įrašykite kitą savo el. pašto adresą, ne tą, į kurį ateina užklausos.</li>\n<li>Pasižymėkite laiką ir palaukite kelias minutes.</li>\n<li>Patikrinkite gautuosius, šlamštą ir kitus aplankus, pavyzdžiui, „Reklama“.</li>\n<li>Jei laiškas atėjo, paspauskite „Atsakyti“ ir pažiūrėkite, kam atsakymas būtų siunčiamas. Turi būti klientas, o ne Jūsų pačių svetainė.</li>\n</ol>\n\n<h2>Kodėl laiškas nepasiekia</h2>\n<h3>Jis yra šlamšte</h3>\n<p>Dažniausias atvejis. Svetainė siunčia laišką Jūsų domeno vardu, bet pašto tarnyba negali įsitikinti, kad ji turi tam teisę. Sprendžiama domeno įrašais, kurie vadinasi SPF ir DKIM. Juos turi sutvarkyti žmogus, prižiūrintis svetainę ar paštą.</p>\n<h3>Neteisingas gavėjas</h3>\n<p>Formoje liko buvusio darbuotojo, kūrėjo arba seno pašto adresas. Pasitaiko ir rašybos klaidų. Paprašykite parodyti, koks adresas įrašytas dabar.</p>\n<h3>Pašto dėžutė pilna arba atmeta</h3>\n<p>Kai kurios nemokamos pašto tarnybos griežtai filtruoja laiškus, siunčiamus iš svetainių, ir juos atmeta be jokio pranešimo Jums. Tokiu atveju padeda kitas gavėjo adresas arba patikima laiškų siuntimo paslauga.</p>\n<h3>Pasikeitė svetainė</h3>\n<p>Atnaujintas įskiepis, perkeltas serveris, pasibaigęs formos paslaugos planas. Jei užklausos dingo nuo konkrečios dienos, pagalvokite, kas tą savaitę buvo keista.</p>\n<h3>Apsauga nuo robotų</h3>\n<p>Per griežtas filtras kartais sustabdo ir tikrus žmones. Išbandykite formą iš kito telefono ir kitos naršyklės.</p>\n\n<h2>Kaip padaryti, kad nepasikartotų</h2>\n<ul>\n<li><strong>Saugokite užklausas dviejose vietose.</strong> Laiškas gali dingti, o įrašas lentelėje, valdymo skydelyje ar klientų sistemoje liks.</li>\n<li><strong>Siųskite dviem gavėjams.</strong> Jei vienas adresas suges, antras veiks.</li>\n<li><strong>Siųskite patvirtinimą klientui.</strong> Jis žinos, kad užklausa gauta, o Jūs iš grįžusių klausimų greičiau pastebėsite, jei kas negerai.</li>\n<li><strong>Pasidarykite priminimą.</strong> Kartą per mėnesį parašykite sau „testas“.</li>\n</ul>\n<p>Kai užklausų daug, jas patogiau rinkti vienoje vietoje, kur matosi, kam jau atsakyta. Tokius darbus galima <a href=\"/automatizacijos\">automatizuoti</a>, bet pradžiai pakanka paprastos lentelės.</p>\n\n<h2>Ką pasakyti tam, kas taisys</h2>\n<p>„Forma neveikia“ yra per mažai. Parašykite, iš kurio puslapio siuntėte, kokiu laiku, kokį el. paštą įrašėte ir ką pamatėte ekrane po paspaudimo. Pridėkite, kada gavote paskutinę tikrą užklausą. Pagal laiką kūrėjas ras įrašą siuntimo žurnale ir matys, ar laiškas išėjo ir ką atsakė gavėjo paštas. Taip klaidą rasti daug greičiau nei spėliojant.</p>\n\n<h2>Gal forma veikia, bet jos nepildo</h2>\n<p>Jei bandomasis laiškas atėjo iškart, problema ne technikoje. Pažiūrėkite į pačią formą kliento akimis:</p>\n<ul>\n<li>Ar ji neturi laukų, kurių pirmam pokalbiui nereikia?</li>\n<li>Ar telefone matosi, ką rašyti kiekviename lauke?</li>\n<li>Ar aišku, kas bus po paspaudimo ir kada atsakysite?</li>\n<li>Ar iki jos nereikia slinkti per visą puslapį?</li>\n</ul>\n<p>Pirmai užklausai dažnai pakanka vardo, telefono ir vieno sakinio, ko reikia. Daugiau apie tai rašiau straipsnyje <a href=\"/blogas/registracijos-forma-svetaineje\">apie registracijos formą</a>.</p>\n\n<h2>Kol taisote</h2>\n<p>Jei radote, kad forma neveikia, iš karto virš jos užrašykite telefono numerį ir el. pašto adresą. Tada pasižiūrėkite, ar sistema neišsaugojo senų užklausų: kai kurie įrankiai jas laiko net tada, kai laiškas neišeina. Jei radote senų, atsakykite nuoširdžiai: „Atsiprašau, Jūsų žinutė dėl techninės klaidos mane pasiekė tik šiandien. Ar dar aktualu?“ Dalis atsakys, kad taip.</p>",
+  "related": [
+    "registracijos-forma-svetaineje",
+    "kodel-svetaine-neatnesa-klientu",
+    "domenas-ir-verslo-el-pastas"
+  ],
+  "cover": {
+    "pal": "peach",
+    "eyebrow": "Formos",
+    "ttl": "Kur dingsta užklausos",
+    "items": [
+      "Bandomoji užklausa",
+      "Šlamšto aplankas",
+      "Gavėjo adresas",
+      "Kopija antroje vietoje",
+      "Telefonas šalia"
+    ],
+    "tag": "Pasitikrinkite kas mėnesį"
+  }
+}

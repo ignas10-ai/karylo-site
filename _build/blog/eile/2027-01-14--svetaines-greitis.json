@@ -1,0 +1,34 @@
+{
+  "slug": "svetaines-greitis",
+  "date": "2027-01-14",
+  "cat": "Funkcijos",
+  "seo_title": "Svetainės greitis: kaip pasimatuoti ir pagreitinti | Karylo",
+  "title": "Svetainės greitis: kaip pasimatuoti patiems ir ką taisyti pirmiausia",
+  "desc": "Kaip nemokamai pasitikrinti svetainės greitį, ką reiškia rezultatai ir kas dažniausiai lėtina: nuotraukos, įskiepiai, serveris, svetimi valdikliai.",
+  "card": "Lėtos svetainės kaltininkas dažniausiai yra ne dizainas, o vienas kelių megabaitų dydžio paveikslėlis.",
+  "tldr": [
+    "Tikrinkite telefone su mobiliuoju ryšiu, ne kompiuteryje prie greito interneto.",
+    "Dažniausia priežastis yra per didelės nuotraukos.",
+    "Toliau eina nereikalingi įskiepiai, svetimi valdikliai ir silpnas serveris.",
+    "Šimto balų nereikia. Reikia, kad žmogus nelauktų."
+  ],
+  "body": "<p>Išjunkite telefone „Wi-Fi“, atidarykite savo svetainę ir mintyse skaičiuokite. Jei suskaičiavote iki keturių, o ekrane vis dar tuščia, dalis žmonių jau būtų grįžę į Google. Tai pats paprasčiausias testas ir jam nereikia jokių įrankių.</p>\n\n<h2>Kaip pasimatuoti tiksliau</h2>\n<p>Google turi nemokamą įrankį „PageSpeed Insights“. Įrašote adresą, palaukiate ir gaunate įvertinimą atskirai telefonui ir kompiuteriui. Žiūrėkite į telefono dalį: ji griežtesnė ir dažniausiai svarbesnė.</p>\n<p>Trys dalykai, kuriuos verta suprasti:</p>\n<ul>\n<li><strong>Kada pasirodo pagrindinis vaizdas.</strong> Tai laikas, per kurį žmogus pamato didžiausią ekrano dalį, dažniausiai nuotrauką ar antraštę.</li>\n<li><strong>Ar puslapis nešokinėja.</strong> Pažįstamas jausmas, kai norite paspausti mygtuką, o jis nušoka žemyn.</li>\n<li><strong>Ar greitai reaguoja.</strong> Paspaudus meniu, jis turi atsidaryti iškart.</li>\n</ul>\n<p>Paleiskite testą kelis kartus. Rezultatas tarp bandymų skiriasi, todėl dėl kelių balų nesijaudinkite.</p>\n\n<h2>Ką taisyti pirmiausia</h2>\n<h3>1. Nuotraukos</h3>\n<p>Telefonu daryta nuotrauka gali sverti kelis megabaitus. Svetainėje jai pakanka kelių šimtų kilobaitų ar dar mažiau. Sumažinkite matmenis iki tokių, kokių tikrai reikia, ir įrašykite šiuolaikiniu formatu, pavyzdžiui, WebP. Tai padarysite nemokamu įrankiu naršyklėje, be jokio programavimo.</p>\n<h3>2. Vaizdo įrašai</h3>\n<p>Filmukas pradžios ekrane atrodo įspūdingai, bet telefone dažnai kainuoja kelias sekundes. Rodykite paveikslėlį, o įrašą paleiskite tik paspaudus.</p>\n<h3>3. Įskiepiai ir programėlės</h3>\n<p>Kiekvienas įskiepis atsineša savo failų. Peržiūrėkite sąrašą ir pašalinkite tuos, kurių nebenaudojate. Prieš tai pasidarykite atsarginę kopiją.</p>\n<h3>4. Svetimi valdikliai</h3>\n<p>Pokalbių langas, žemėlapis, Instagram srautas, kelios statistikos sistemos. Kiekvienas kreipiasi į svetimą serverį ir verčia laukti. Pasilikite tik tuos, kurie tikrai atneša užklausų.</p>\n<h3>5. Serveris</h3>\n<p>Jei net tuščias tekstinis puslapis atsidaro lėtai, problema gali būti pigiame talpinimo plane. Paklauskite tiekėjo, ar galima pereiti į spartesnį, ir palyginkite prieš bei po.</p>\n\n<h2>Ar greitis padeda Google</h2>\n<p>Google yra sakiusi, kad puslapio patirtis yra vienas iš daugelio dalykų, į kuriuos ji atsižvelgia. Tai nereiškia, kad greita svetainė be turinio aplenks naudingą, bet lėtesnę. Greitis labiau padeda kitaip: atėjęs žmogus nepabėga. Ką dar verta sutvarkyti paieškai, rasite straipsnyje <a href=\"/blogas/seo-kas-tai-ir-kiek-kainuoja\">apie SEO</a>.</p>\n\n<h2>Ką pasakyti kūrėjui</h2>\n<p>Vietoj „svetainė lėta“ parašykite konkrečiai: kuris puslapis, kokiu telefonu ir ką rodo testas. Pridėkite ekrano nuotrauką. Paprašykite, kad po pataisymo atsiųstų naują to paties puslapio rezultatą. Taip abu matysite, ar darbas ką nors pakeitė, ir nereikės ginčytis dėl įspūdžio.</p>\n\n<h2>Kada nebesivaikyti</h2>\n<p>Šimtas balų iš šimto gražiai atrodo ekrano nuotraukoje, bet klientas jų nemato. Jei telefone svetainė atsidaro per porą sekundžių, niekas nešokinėja ir mygtukai reaguoja, laiką verčiau skirkite tekstams ir darbų nuotraukoms.</p>\n<p>Kita vertus, jei išvalėte nuotraukas ir įskiepius, o svetainė vis tiek lėta, gali būti kaltas pats šablonas. Tada pataisymai duoda po truputį, o kainuoja daug kartų. Kartais pigiau svetainę perdaryti. Kaip atpažinti tokį atvejį, aprašiau čia: <a href=\"/blogas/pozymiai-kad-svetaine-pasenusi\">požymiai, kad svetainė pasenusi</a>.</p>\n\n<h2>El. parduotuvei svarbiau</h2>\n<p>Paslaugų svetainėje žmogus atidaro du ar tris puslapius. Parduotuvėje jis pereina kategoriją, kelias prekes, krepšelį ir apmokėjimą. Viena papildoma sekundė kiekviename žingsnyje susideda. Todėl parduotuvėje atskirai pasitikrinkite kategorijos puslapį, nes ten daugiausia nuotraukų vienu metu, ir visą kelią iki apmokėjimo.</p>\n\n<h2>Penkių minučių patikra</h2>\n<ol>\n<li>Atidarykite svetainę telefone be „Wi-Fi“.</li>\n<li>Paleiskite „PageSpeed Insights“ ir užsirašykite telefono rezultatą.</li>\n<li>Pažiūrėkite, kurią nuotrauką įrankis nurodo kaip didžiausią.</li>\n<li>Ją sumažinkite ir įkelkite iš naujo.</li>\n<li>Pakartokite testą ir palyginkite.</li>\n</ol>\n<p>Dažnai šis vienas pakeitimas duoda daugiau nei visi kiti kartu.</p>",
+  "related": [
+    "svetaine-telefone",
+    "pozymiai-kad-svetaine-pasenusi",
+    "seo-kas-tai-ir-kiek-kainuoja"
+  ],
+  "cover": {
+    "pal": "mist",
+    "eyebrow": "Greitis",
+    "ttl": "Kad žmogus nelauktų",
+    "items": [
+      "Testas be „Wi-Fi“",
+      "Mažesnės nuotraukos",
+      "Mažiau įskiepių",
+      "Mažiau valdiklių",
+      "Tinkamas serveris"
+    ],
+    "tag": "Pradėkite nuo nuotraukų"
+  }
+}
